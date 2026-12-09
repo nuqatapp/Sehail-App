@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
   View,
+  ViewProps,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import PressableSurface from "@/components/PressableSurface";
@@ -207,7 +208,10 @@ export default function Dropdown({
               width: triggerLayout.width,
             },
           ]}
-          {...(Platform.OS === "web" ? { dir, role: "listbox" } : {})}
+          {...(Platform.OS === "web"
+            ? // react-native-web passes ARIA roles through; RN's Role type has no "listbox".
+              ({ dir, role: "listbox" } as unknown as ViewProps)
+            : {})}
         >
           <ScrollView
             showsVerticalScrollIndicator={false}

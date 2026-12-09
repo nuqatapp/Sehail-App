@@ -150,10 +150,10 @@ class StorageService {
    */
   public async loadMultiple(
     keys: StorageKey[]
-  ): Promise<Record<StorageKey, unknown>> {
+  ): Promise<Partial<Record<StorageKey, unknown>>> {
     try {
       const items = await AsyncStorage.multiGet(keys);
-      const result: Record<StorageKey, unknown> = {};
+      const result: Partial<Record<StorageKey, unknown>> = {};
 
       for (const [key, value] of items) {
         if (value !== null) {

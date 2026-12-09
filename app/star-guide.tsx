@@ -225,6 +225,19 @@ const styles = StyleSheet.create({
     borderColor: Colors.card.border,
     minHeight: 44,
   },
+  filterChipHover: {
+    borderColor: Colors.primary.greenLight,
+  },
+  filterChipFocus: {
+    borderColor: Colors.primary.green,
+    shadowColor: Colors.primary.green,
+    shadowOpacity: 0.14,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  filterChipPressed: {
+    opacity: 0.8,
+  },
   filterChipActive: {
     backgroundColor: Colors.primary.green,
     borderColor: Colors.primary.green,

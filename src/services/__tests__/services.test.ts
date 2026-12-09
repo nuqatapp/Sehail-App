@@ -11,6 +11,7 @@
  * 4. SyncService: handles offline gracefully
  */
 
+import { beforeEach, describe, expect, test } from '@jest/globals';
 import StorageService from '../StorageService';
 import AdService from '../AdService';
 import ContentService from '../ContentService';

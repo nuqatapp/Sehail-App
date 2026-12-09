@@ -5,9 +5,16 @@ import {
   Platform,
   Pressable,
   PressableProps,
+  PressableStateCallbackType,
   StyleProp,
   ViewStyle,
 } from "react-native";
+
+/** Press state including the hover and focus flags react-native-web adds. */
+type SurfaceState = PressableStateCallbackType & {
+  hovered?: boolean;
+  focused?: boolean;
+};
 
 /**
  * Shared pressable wrapper for card and button-like surfaces.
@@ -55,12 +62,12 @@ export default function PressableSurface({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={accessibilityRole}
       {...pressableProps}
-      style={({ pressed, hovered, focused }) => [
-        style,
+      style={(state: SurfaceState) => [
+        typeof style === "function" ? style(state) : style,
         baseStyle,
-        hovered && hoverStyle,
-        focused && focusStyle,
-        pressed && pressedStyle,
+        state.hovered && hoverStyle,
+        state.focused && focusStyle,
+        state.pressed && pressedStyle,
       ]}
     >
       {children}

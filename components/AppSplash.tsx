@@ -48,7 +48,6 @@ export default function AppSplash({
   logoAccessibilityLabel = "شعار تطبيق سهيل",
   testID,
 }: AppSplashProps) {
-  const isRtl = dir === "rtl";
   const logoScale = useSharedValue(0.7);
   const logoOpacity = useSharedValue(0);
   const nameOpacity = useSharedValue(0);
@@ -110,7 +109,7 @@ export default function AppSplash({
       testID={testID}
       style={[styles.container, screenStyle]}
     >
-      <View style={[styles.content, isRtl ? styles.contentRtl : styles.contentLtr]}>
+      <View style={styles.content}>
         <Animated.View style={[styles.logoContainer, logoStyle]}>
           <Image
             accessibilityLabel={logoAccessibilityLabel}
@@ -144,12 +143,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     width: "100%",
     maxWidth: 360,
-  },
-  contentRtl: {
-    writingDirection: "rtl",
-  },
-  contentLtr: {
-    writingDirection: "ltr",
   },
   logoContainer: {
     marginBottom: 16,
