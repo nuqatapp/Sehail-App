@@ -117,7 +117,7 @@ export function ErrorFallback({
         </Pressable>
       ) : null}
 
-      <View style={[styles.content, isRtl ? styles.contentRtl : styles.contentLtr]}>
+      <View style={styles.content}>
         <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
           {title}
         </Text>
@@ -157,7 +157,7 @@ export function ErrorFallback({
           presentationStyle="overFullScreen"
         >
           <View
-            accessibilityRole="dialog"
+            role="dialog"
             style={styles.modalOverlay}
           >
             <View
@@ -213,10 +213,10 @@ export function ErrorFallback({
                       {
                         color: theme.text,
                         fontFamily: monoFont,
+                        textAlign: isRtl ? "right" : "left",
                       },
                     ]}
                     selectable
-                    textAlign={isRtl ? "right" : "left"}
                   >
                     {formatErrorDetails()}
                   </Text>
@@ -246,12 +246,6 @@ const styles = StyleSheet.create({
     gap: 16,
     width: "100%",
     maxWidth: 600,
-  },
-  contentRtl: {
-    writingDirection: "rtl",
-  },
-  contentLtr: {
-    writingDirection: "ltr",
   },
   title: {
     fontSize: 28,

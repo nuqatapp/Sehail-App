@@ -273,6 +273,9 @@ const styles = StyleSheet.create({
   backText: {
     minHeight: 44,
     fontFamily: "Cairo_600SemiBold",
+    fontSize: 14,
+    color: Colors.primary.green,
+  },
   callButtonHover: {
     opacity: 0.96,
   },
@@ -281,9 +284,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.16,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 0 },
-  },
-    fontSize: 14,
-    color: Colors.primary.green,
   },
   emergencyHeader: {
     alignItems: "center",

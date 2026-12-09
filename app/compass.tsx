@@ -453,6 +453,7 @@ export default function CompassScreen() {
                   </View>
                   <View style={styles.pointActions}>
                     <PressableSurface
+                      accessibilityLabel={`افتح ${point.name} في الخرائط`}
                       onPress={() => openInMaps(point)}
                       baseStyle={styles.pointActionBtn}
                       pressedStyle={{ opacity: 0.6 }}
