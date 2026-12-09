@@ -20,7 +20,6 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import Colors from "@/constants/colors";
 import wisdomData from "@/data/wisdom.json";
 import PressableSurface from "@/components/PressableSurface";
-import PressableSurface from "@/components/PressableSurface";
 import LogoHeader from "@/components/LogoHeader";
 
 const emergency = wisdomData.categories.emergency;

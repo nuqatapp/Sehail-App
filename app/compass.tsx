@@ -419,7 +419,7 @@ export default function CompassScreen() {
               size={18}
               color={Colors.text.white}
             />
-          </Pressable>
+          </PressableSurface>
 
           {!locationPermission?.granted && (
             <Text style={styles.permissionHint}>
