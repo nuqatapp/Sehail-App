@@ -3,6 +3,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
+import { setStatusBarStyle } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import Colors from "@/constants/colors";
@@ -28,9 +29,11 @@ export default function HomeScreen() {
   // Read again on every visit, so the switch in Settings takes effect at once.
   useFocusEffect(
     useCallback(() => {
+      setStatusBarStyle("light"); // the sky is dark here, the other tabs are light
       AsyncStorage.getItem(SETTINGS_KEY)
         .then((saved) => setShowTip(saved ? (JSON.parse(saved).dailyTips ?? true) : true))
         .catch(() => {});
+      return () => setStatusBarStyle("dark");
     }, []),
   );
 

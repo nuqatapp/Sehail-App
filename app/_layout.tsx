@@ -188,7 +188,7 @@ export default function RootLayout() {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <KeyboardProvider>
             <LogoProvider>
-              <StatusBar style="auto" />
+              <StatusBar style="dark" />
               <RootLayoutNav />
               {showSplash && <AppSplash onFinish={handleSplashFinish} />}
             </LogoProvider>
