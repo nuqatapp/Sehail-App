@@ -20,18 +20,9 @@ import Animated, {
   withSpring,
   FadeInDown,
 } from "react-native-reanimated";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import Colors from "@/constants/colors";
 import PressableSurface from "@/components/PressableSurface";
-
-const SAVED_POINTS_KEY = "sehail_saved_points";
-
-interface SavedPoint {
-  name: string;
-  lat: number;
-  lng: number;
-  time: string;
-}
+import { loadPoints, SavedPoint, storePoints } from "@/lib/saved-points";
 
 function toArabicNum(n: number): string {
   const arabicDigits = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
@@ -253,14 +244,7 @@ export default function CompassScreen() {
     }
   };
 
-  const loadSavedPoints = async () => {
-    try {
-      const val = await AsyncStorage.getItem(SAVED_POINTS_KEY);
-      if (val) {
-        setSavedPoints(JSON.parse(val));
-      }
-    } catch {}
-  };
+  const loadSavedPoints = async () => setSavedPoints(await loadPoints());
 
   const saveCurrentLocation = async () => {
     if (Platform.OS !== "web") {
@@ -297,7 +281,7 @@ export default function CompassScreen() {
       };
       const updated = [newPoint, ...savedPoints];
       setSavedPoints(updated);
-      await AsyncStorage.setItem(SAVED_POINTS_KEY, JSON.stringify(updated));
+      await storePoints(updated);
     } catch {
       Alert.alert("خطأ", "ما قدرنا نحدد موقعك. تأكد من تشغيل GPS");
     } finally {
@@ -311,7 +295,7 @@ export default function CompassScreen() {
     }
     const updated = savedPoints.filter((_, i) => i !== index);
     setSavedPoints(updated);
-    await AsyncStorage.setItem(SAVED_POINTS_KEY, JSON.stringify(updated));
+    await storePoints(updated);
   };
 
   const openInMaps = (point: SavedPoint) => {
