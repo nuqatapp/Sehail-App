@@ -11,6 +11,8 @@ import { useFonts, Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold } from "@e
 import { StatusBar } from "expo-status-bar";
 import Colors from "@/constants/colors";
 import AppSplash from "@/components/AppSplash";
+import { LogoProvider } from "@/lib/logo-choice";
+import { keepWorkingOffline } from "@/lib/web-offline";
 
 I18nManager.allowRTL(true);
 I18nManager.forceRTL(true);
@@ -121,6 +123,28 @@ function RootLayoutNav() {
         }}
       />
       <Stack.Screen
+        name="where-am-i"
+        options={{
+          headerShown: true,
+          headerTitle: "وين أنا؟",
+          headerStyle: { backgroundColor: Colors.primary.green },
+          headerTintColor: Colors.primary.gold,
+          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
+        name="logo-lab"
+        options={{
+          headerShown: true,
+          headerTitle: "تجربة الشعار",
+          headerStyle: { backgroundColor: Colors.primary.green },
+          headerTintColor: Colors.primary.gold,
+          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
         name="settings"
         options={{
           headerShown: true,
@@ -144,6 +168,8 @@ export default function RootLayout() {
 
   const [showSplash, setShowSplash] = useState(true);
 
+  useEffect(keepWorkingOffline, []);
+
   useEffect(() => {
     if (fontsLoaded || fontError) {
       SplashScreen.hideAsync();
@@ -161,9 +187,11 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <KeyboardProvider>
-            <StatusBar style="dark" />
-            <RootLayoutNav />
-            {showSplash && <AppSplash onFinish={handleSplashFinish} />}
+            <LogoProvider>
+              <StatusBar style="auto" />
+              <RootLayoutNav />
+              {showSplash && <AppSplash onFinish={handleSplashFinish} />}
+            </LogoProvider>
           </KeyboardProvider>
         </GestureHandlerRootView>
       </QueryClientProvider>

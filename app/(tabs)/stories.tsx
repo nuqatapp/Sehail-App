@@ -54,7 +54,6 @@ export default function StoriesScreen() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [readItems, setReadItems] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
-  const webTopInset = Platform.OS === "web" ? 67 : 0;
   const webBottomInset = Platform.OS === "web" ? 34 : 0;
 
   useFocusEffect(
@@ -82,7 +81,7 @@ export default function StoriesScreen() {
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingTop: insets.top + 16 + webTopInset,
+            paddingTop: insets.top + 16,
             paddingBottom: 100 + webBottomInset,
           },
         ]}

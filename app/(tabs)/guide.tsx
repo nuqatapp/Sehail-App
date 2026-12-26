@@ -56,7 +56,6 @@ export default function GuideScreen() {
   const insets = useSafeAreaInsets();
   const [activeSection, setActiveSection] = useState(fieldGuide.sections[0].id);
   const [readItems, setReadItems] = useState<string[]>([]);
-  const webTopInset = Platform.OS === "web" ? 67 : 0;
   const webBottomInset = Platform.OS === "web" ? 34 : 0;
 
   useFocusEffect(
@@ -73,7 +72,7 @@ export default function GuideScreen() {
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingTop: insets.top + 16 + webTopInset,
+            paddingTop: insets.top + 16,
             paddingBottom: 100 + webBottomInset,
           },
         ]}
