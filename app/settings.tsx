@@ -11,13 +11,16 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Image } from "expo-image";
+import { router } from "expo-router";
 import Colors from "@/constants/colors";
-
-const logo = require("@/assets/images/sehail-logo.png");
+import PressableSurface from "@/components/PressableSurface";
+import SehailIcon from "@/components/brand/SehailIcon";
+import SehailName from "@/components/brand/SehailName";
+import { useLogo } from "@/lib/logo-choice";
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
+  const { logo } = useLogo();
   const [weatherAlerts, setWeatherAlerts] = useState(true);
   const [dailyTips, setDailyTips] = useState(true);
 
@@ -55,10 +58,8 @@ export default function SettingsScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.logoSection}>
-          <View style={styles.logoCircle}>
-            <Image source={logo} style={styles.logo} contentFit="contain" />
-          </View>
-          <Text style={styles.appName}>سهيل</Text>
+          <SehailIcon option={logo} size={88} />
+          <SehailName height={64} color={Colors.primary.green} />
           <Text style={styles.tagline}>إذا طلع سهيل لا تأمن السيل</Text>
           <Text style={styles.version}>النسخة 1.0.0</Text>
         </View>
@@ -105,12 +106,29 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.sectionContainer}>
+          <Text style={styles.sectionLabel}>للتجربة فقط</Text>
+          <PressableSurface
+            dir="rtl"
+            accessibilityLabel="جرّبي الشعارات الأربعة"
+            baseStyle={styles.settingRow}
+            onPress={() => router.push("/logo-lab")}
+          >
+            <Text style={styles.settingTitle}>جرّبي الشعارات الأربعة</Text>
+            <Ionicons name="color-palette-outline" size={22} color={Colors.primary.gold} />
+          </PressableSurface>
+        </View>
+
+        <View style={styles.sectionContainer}>
           <Text style={styles.sectionLabel}>عن التطبيق</Text>
           <View style={styles.aboutCard}>
             <Text style={styles.aboutText}>
               سهيل تطبيق سعودي للمهتمين بالطلعات البرية والهايكنج والكشتات.
               يقدم معرفة وتجهيز وليس إنقاذ مباشر. محتواه مبني على مصادر رسمية
               سعودية.
+            </Text>
+            <View style={styles.aboutDivider} />
+            <Text style={styles.aboutNote}>
+              موقعك يبقى في جوالك، وسهيل ما يرسله لأحد. بيانات المدن والمناطق من Natural Earth.
             </Text>
             <View style={styles.aboutDivider} />
             <Text style={styles.aboutNote}>
@@ -134,25 +152,9 @@ const styles = StyleSheet.create({
   },
   logoSection: {
     alignItems: "center",
+    gap: 14,
     marginBottom: 32,
     paddingVertical: 20,
-  },
-  logoCircle: {
-    width: 72,
-    height: 96,
-    borderRadius: 18,
-    overflow: "hidden" as const,
-    backgroundColor: Colors.primary.green,
-    marginBottom: 12,
-  },
-  logo: {
-    width: 72,
-    height: 96,
-  },
-  appName: {
-    fontFamily: "Cairo_700Bold",
-    fontSize: 28,
-    color: Colors.primary.green,
   },
   tagline: {
     fontFamily: "Cairo_400Regular",

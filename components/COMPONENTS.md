@@ -9,7 +9,6 @@ This folder contains the app's reusable UI and infrastructure components.
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
 | `onFinish` | `() => void` | Yes | Called after the splash exit animation completes. |
-| `title` | `string` | No | Main brand title. Defaults to `سهيل`. |
 | `tagline` | `string` | No | First supporting line. |
 | `subtitle` | `string` | No | Second supporting line. |
 | `dir` | `'ltr' \| 'rtl'` | No | Web direction override. |
@@ -23,9 +22,8 @@ This folder contains the app's reusable UI and infrastructure components.
 <AppSplash
   onFinish={() => setShowSplash(false)}
   dir="rtl"
-  title="سهيل"
-  tagline="دليلك في البر"
-  subtitle="جاهزة للرحلة؟"
+  tagline="إذا طلع سهيل لا تأمن السيل"
+  subtitle="دليلك في البر والبحر"
 />
 ```
 
@@ -137,37 +135,12 @@ This folder contains the app's reusable UI and infrastructure components.
 
 ## LogoHeader
 
-### Props
-
-| Prop | Type | Required | Description |
-| --- | --- | --- | --- |
-| `title` | `string` | No | Main title beside the logo. Defaults to `سهيل`. |
-| `subtitle` | `string` | No | Optional supporting text. |
-| `dir` | `'ltr' \| 'rtl'` | No | Web direction override. |
-| `accessibilityLabel` | `string` | No | Label for the brand lockup. |
-| `logoAccessibilityLabel` | `string` | No | Label for the logo image. |
-| `testID` | `string` | No | Test identifier for automation. |
-
-### Usage
+The app icon and the name سهيل at the top of the inner tabs. Takes no props: the logo comes from
+`useLogo()` in `lib/logo-choice.tsx`.
 
 ```tsx
-<LogoHeader
-  dir="rtl"
-  title="سهيل"
-  subtitle="دليلك في البر"
-/>
+<LogoHeader />
 ```
-
-### Accessibility notes
-
-- The header is exposed as a semantic header region.
-- The image gets its own accessible label.
-- Keep text short so the lockup remains readable on small screens.
-
-### Bilingual support
-
-- Supports Arabic and English titles.
-- Direction can be flipped with `dir` on web.
 
 ## PressableSurface
 

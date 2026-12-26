@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { I18nManager, Platform, StyleSheet, View } from "react-native";
-import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -9,9 +9,9 @@ import Animated, {
   runOnJS,
   Easing,
 } from "react-native-reanimated";
-import Colors from "@/constants/colors";
-
-const logo = require("@/assets/images/sehail-logo.png");
+import SehailIcon from "@/components/brand/SehailIcon";
+import SehailName from "@/components/brand/SehailName";
+import { useLogo } from "@/lib/logo-choice";
 
 /**
  * Props for the Sehail splash experience.
@@ -19,9 +19,7 @@ const logo = require("@/assets/images/sehail-logo.png");
 export interface AppSplashProps {
   /** Callback fired after the exit animation completes. */
   onFinish: () => void;
-  /** Main brand title shown below the logo. */
-  title?: string;
-  /** Short supporting line shown after the title. */
+  /** The proverb behind the name, shown under it. */
   tagline?: string;
   /** Secondary supporting line shown beneath the tagline. */
   subtitle?: string;
@@ -40,14 +38,14 @@ export interface AppSplashProps {
  */
 export default function AppSplash({
   onFinish,
-  title = "سهيل",
-  tagline = "دليلك في البر",
-  subtitle = "جاهزة للرحلة؟",
+  tagline = "إذا طلع سهيل لا تأمن السيل",
+  subtitle = "دليلك في البر والبحر",
   dir = I18nManager.isRTL ? "rtl" : "ltr",
   accessibilityLabel = "شاشة بدء تطبيق سهيل",
   logoAccessibilityLabel = "شعار تطبيق سهيل",
   testID,
 }: AppSplashProps) {
+  const { logo } = useLogo();
   const logoScale = useSharedValue(0.7);
   const logoOpacity = useSharedValue(0);
   const nameOpacity = useSharedValue(0);
@@ -109,16 +107,14 @@ export default function AppSplash({
       testID={testID}
       style={[styles.container, screenStyle]}
     >
+      <LinearGradient colors={["#020F0B", "#06301F", "#0B7043"]} style={StyleSheet.absoluteFill} />
       <View style={styles.content}>
         <Animated.View style={[styles.logoContainer, logoStyle]}>
-          <Image
-            accessibilityLabel={logoAccessibilityLabel}
-            source={logo}
-            style={styles.logo}
-            contentFit="contain"
-          />
+          <SehailIcon option={logo} size={104} accessibilityLabel={logoAccessibilityLabel} />
         </Animated.View>
-        <Animated.Text style={[styles.appName, nameStyle]}>{title}</Animated.Text>
+        <Animated.View style={[styles.name, nameStyle]}>
+          <SehailName height={84} />
+        </Animated.View>
         <View style={styles.taglineContainer}>
           <Animated.Text style={[styles.tagline, line1Style]}>
             {tagline}
@@ -133,7 +129,7 @@ export default function AppSplash({
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#06301F",
     zIndex: 100,
     justifyContent: "center",
     alignItems: "center",
@@ -147,16 +143,8 @@ const styles = StyleSheet.create({
   logoContainer: {
     marginBottom: 16,
   },
-  logo: {
-    width: 80,
-    height: 106,
-    borderRadius: 18,
-  },
-  appName: {
-    fontFamily: "Cairo_700Bold",
-    fontSize: 32,
-    color: Colors.primary.green,
-    marginBottom: 16,
+  name: {
+    marginBottom: 20,
   },
   taglineContainer: {
     alignItems: "center",
@@ -166,13 +154,13 @@ const styles = StyleSheet.create({
   tagline: {
     fontFamily: "Cairo_600SemiBold",
     fontSize: 18,
-    color: Colors.text.secondary,
+    color: "#EFCF7E",
     textAlign: "center",
   },
   taglineSub: {
     fontFamily: "Cairo_400Regular",
     fontSize: 16,
-    color: Colors.text.tertiary,
+    color: "#E4EFE8",
     textAlign: "center",
   },
 });
