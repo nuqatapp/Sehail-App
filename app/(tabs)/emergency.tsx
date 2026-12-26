@@ -60,7 +60,6 @@ async function shareLocation() {
 
 export default function EmergencyScreen() {
   const insets = useSafeAreaInsets();
-  const webTopInset = Platform.OS === "web" ? 67 : 0;
   const webBottomInset = Platform.OS === "web" ? 34 : 0;
   const [copied, setCopied] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
@@ -85,7 +84,7 @@ export default function EmergencyScreen() {
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingTop: insets.top + 16 + webTopInset,
+            paddingTop: insets.top + 16,
             paddingBottom: 100 + webBottomInset,
           },
         ]}
@@ -121,7 +120,7 @@ export default function EmergencyScreen() {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                   Linking.openURL(`tel:${contact.number}`);
                 } else {
-                  Alert.alert(contact.name, `اتصل على: ${contact.number}`);
+                  Linking.openURL(`tel:${contact.number}`);
                 }
               }}
             >

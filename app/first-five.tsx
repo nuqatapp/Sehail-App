@@ -141,27 +141,27 @@ export default function FirstFiveScreen() {
             <Animated.View
               entering={FadeInDown.delay(100 + activeEntry.steps.length * 80).duration(400)}
             >
-              <PressableSurface
-                accessibilityRole="button"
-                accessibilityLabel={`اتصل على ${activeEntry.callNumber}`}
-                hitSlop={10}
-                baseStyle={styles.callButton}
-                hoverStyle={styles.callButtonHover}
-                focusStyle={styles.callButtonFocus}
-                pressedStyle={{ opacity: 0.85 }}
-                onPress={() => {
-                  if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-                  const num = activeEntry.callNumber;
-                  if (Platform.OS !== "web") {
-                    Linking.openURL(`tel:${num}`);
-                  } else {
-                    alert(`اتصل ${num}`);
-                  }
-                }}
-              >
-                <Ionicons name="call" size={20} color="#FFFFFF" />
-                <Text style={styles.callButtonText}>اتصل {activeEntry.callNumber}</Text>
-              </PressableSurface>
+              {activeEntry.callNumbers.map(({ number, label }) => (
+                <PressableSurface
+                  key={number}
+                  accessibilityLabel={`اتصل على ${number}، ${label}`}
+                  hitSlop={4}
+                  baseStyle={styles.callButton}
+                  hoverStyle={styles.callButtonHover}
+                  focusStyle={styles.callButtonFocus}
+                  pressedStyle={{ opacity: 0.85 }}
+                  onPress={() => {
+                    if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+                    Linking.openURL(`tel:${number}`);
+                  }}
+                >
+                  <Ionicons name="call" size={20} color="#FFFFFF" />
+                  <View>
+                    <Text style={styles.callButtonText}>اتصل {number}</Text>
+                    <Text style={styles.callButtonLabel}>{label}</Text>
+                  </View>
+                </PressableSurface>
+              ))}
             </Animated.View>
           </View>
         ) : null}
@@ -351,6 +351,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 10,
     marginTop: 8,
+  },
+  callButtonLabel: {
+    fontFamily: "Cairo_400Regular",
+    fontSize: 12,
+    lineHeight: 20,
+    color: "#FFFFFF",
   },
   callButtonText: {
     fontFamily: "Cairo_700Bold",
