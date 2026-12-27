@@ -41,7 +41,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "سهيل يستخدم موقعك وأنت فاتح التطبيق فقط، عشان يعرض لك أقرب مدينة ورقم الطوارئ في منطقتك وطريق الرجعة للسيارة. موقعك ما يطلع من جوالك إلا إذا شاركته بنفسك.",
+          "locationWhenInUsePermission": "سهيل يستخدم موقعك لما تضغط الزر فقط، عشان يعرف مدينتك ويعطيك نصايحها ورقم الطوارئ فيها. موقعك ما يطلع من جوالك إلا إذا شاركته بنفسك.",
           "locationAlwaysPermission": false,
           "locationAlwaysAndWhenInUsePermission": false
         }

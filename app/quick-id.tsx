@@ -9,23 +9,12 @@ import {
   I18nManager,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { openGuideItem } from "@/lib/guide-items";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import Colors from "@/constants/colors";
 import PressableSurface from "@/components/PressableSurface";
-import wisdomData from "@/data/wisdom.json";
-
-const fieldGuide = wisdomData.categories.fieldGuide;
-
-function findItem(id: string) {
-  for (const section of fieldGuide.sections) {
-    const item = section.items.find((i: any) => i.id === id);
-    if (item) return item;
-  }
-  return null;
-}
 
 interface QuickCategory {
   label: string;
@@ -45,19 +34,8 @@ const categories: QuickCategory[] = [
 ];
 
 function navigateToDetail(itemId: string) {
-  const item = findItem(itemId);
-  if (!item) return;
   if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-  router.push({
-    pathname: "/guide-detail",
-    params: {
-      name: (item as any).name,
-      description: (item as any).description,
-      action: (item as any).action,
-      source: (item as any).source,
-      dangerLevel: (item as any).dangerLevel,
-    },
-  });
+  openGuideItem(itemId);
 }
 
 export default function QuickIdScreen() {

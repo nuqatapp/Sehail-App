@@ -52,7 +52,7 @@ export default function HomeScreen() {
         <View style={styles.body}>
           <Animated.View entering={FadeInDown.duration(400)} style={styles.row}>
             <HomeTile filled title="فزعة" subtitle="أرقام الطوارئ" icon="call" color="#C0392B" onPress={() => router.push("/(tabs)/emergency")} />
-            <HomeTile filled title="وين أنا؟" subtitle="بدون إنترنت" icon="navigate" color={Colors.primary.green} onPress={() => router.push("/where-am-i")} />
+            <HomeTile filled title="وين أنا؟" subtitle="ووش أسوي هنا" icon="navigate" color={Colors.primary.green} onPress={() => router.push("/where-am-i")} />
             <HomeTile filled title="أول ٥ دقائق" subtitle="لدغة، ضياع" icon="flash" color="#9A5B12" onPress={() => router.push("/first-five")} />
           </Animated.View>
 

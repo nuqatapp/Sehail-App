@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "jeddah",
+  "town": "جدة",
+  "version": 1,
+  "checked": "2026-12-27",
+  "activities": [
+    {
+      "id": "sea",
+      "title": "البحر",
+      "line": "سباحة ومشي وغوص",
+      "icon": "water",
+      "environment": "sea",
+      "places": [
+        { "name": "شاطئ شعارة", "note": "الكورنيش الجنوبي. مكان للسباحة وتجهيزات إنقاذ.", "map": "شاطئ شعارة جدة", "source": "beaches" },
+        { "name": "شاطئ المستقبل", "note": "أبحر الشمالية. فيه أبراج منقذين.", "map": "شاطئ المستقبل أبحر الشمالية جدة", "source": "beaches" },
+        { "name": "شاطئ اللؤلؤ", "note": "أبحر الشمالية. سباحة وأنشطة للعائلة.", "map": "شاطئ اللؤلؤ أبحر الشمالية جدة", "source": "beaches" },
+        { "name": "واجهة روشن البحرية", "note": "مشي وجلسة على البحر.", "map": "واجهة روشن البحرية جدة", "source": "beaches" },
+        { "name": "الغوص", "note": "غوص الحطام للخبير. لو أنت جديد، ابدأ مع مركز غوص.", "map": "مركز غوص جدة", "source": "diving" }
+      ],
+      "rules": [
+        { "text": "اسبح في الأماكن المخصصة للسباحة بس.", "source": "swim" },
+        { "text": "المنقذون في شواطئ السباحة من الشروق للغروب. لا تسبح بعدها.", "source": "lifeguards" },
+        { "text": "لا تخلي طفلك لحاله في الموية، ولا تسبح وأنت تعبان.", "source": "advice" },
+        { "text": "طالع بقارب؟ البس سترة النجاة وافحص القارب أول.", "source": "boats" }
+      ],
+      "watchOut": ["fg13", "fg14", "fg16", "fg17", "fg18"]
+    },
+    {
+      "id": "hike",
+      "title": "الهايكنج",
+      "line": "صخور سوداء وجبال قريبة",
+      "icon": "walk",
+      "environment": "land",
+      "places": [
+        { "name": "جبل القمر، خليص", "note": "حوالي 90 كم شمال شرق جدة. مشي وتخييم. آخر الطريق رمل ويحتاج دفع رباعي.", "map": "جبل القمر خليص", "source": "moon" },
+        { "name": "قلعة عسفان", "note": "قلعة قديمة على تلة صغيرة، في طريقك لجبل القمر.", "map": "قلعة عسفان", "source": "asfan" },
+        { "name": "جبل الشفا، الطائف", "note": "أعلى من 2500 متر. خذ له يوم كامل.", "map": "جبل الشفا الطائف", "source": "shafa" }
+      ],
+      "rules": [
+        { "text": "لا تطلع لحالك، ولا تطلع وقت الظهر. الصخور تحتر.", "source": "moonTips" },
+        { "text": "من آخر مايو لآخر سبتمبر، حرارة النهار غالباً فوق 36.", "source": "weather" },
+        { "text": "النار برا الأماكن المخصصة غرامتها توصل 3,000 ريال.", "source": "fire" }
+      ],
+      "watchOut": ["fg1", "fg2", "fg10", "fg12"]
+    }
+  ],
+  "safety": [
+    { "text": "نوفمبر أكثر شهر مطر في جدة.", "source": "weather" },
+    { "text": "لو نزل المطر، ابعد عن الأودية ومجاري السيول، ولا تقطعها.", "source": "floods" }
+  ],
+  "sources": {
+    "beaches": { "name": "سبق، 16 أغسطس 2026: شواطئ جدة", "url": "https://sabq.org/article/1ivm7no" },
+    "lifeguards": { "name": "سبق، 4 أكتوبر 2026: أمانة جدة والشواطئ العامة", "url": "https://sabq.org/article/bk3aw93" },
+    "advice": { "name": "سبق، 27 يوليو 2025: نصائح منقذي شواطئ جدة", "url": "https://sabq.org/article/bRIWvQH" },
+    "swim": { "name": "عكاظ: حرس الحدود والسباحة", "url": "https://www.okaz.com.sa/local/na/2259872" },
+    "boats": { "name": "عكاظ، 3 نوفمبر 2026: حرس الحدود وسلامة القوارب", "url": "https://okaz.com.sa/local/na/2273780" },
+    "diving": { "name": "روح السعودية: مواقع الغوص قرب جدة", "url": "https://visitsaudi.com/en/jeddah/stories/4-top-scuba-sites-near-jeddah" },
+    "moon": { "name": "الاقتصادية، 10 ديسمبر 2023: جبل القمر", "url": "https://www.aleqt.com/2023/12/10/article_2672026.html" },
+    "moonTips": { "name": "إيزي كارفان: طريق جبل القمر", "url": "https://easycarvan.com/knowledge/article/167" },
+    "asfan": { "name": "سعوديبيديا: قلعة عسفان", "url": "https://saudipedia.com/قلعة-عسفان-التاريخية" },
+    "shafa": { "name": "روح السعودية: جبل الشفا", "url": "https://visitsaudi.com/en/taif/attractions/al-shafa-mountain-in-taif" },
+    "weather": { "name": "WeatherSpark: مناخ جدة", "url": "https://weatherspark.com/y/101171/Average-Weather-in-Jeddah-Saudi-Arabia-Year-Round" },
+    "floods": { "name": "سبق، 22 أكتوبر 2026: الدفاع المدني والسيول", "url": "https://sabq.org/article/gtn0rep" },
+    "fire": { "name": "سبق، 10 ديسمبر 2026: الأمن البيئي وغرامة النار", "url": "https://sabq.org/article/bq7fm2k" }
+  }
+}
