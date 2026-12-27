@@ -17,6 +17,8 @@ import Colors from "@/constants/colors";
 import { markAsRead } from "@/lib/read-tracker";
 import { getFavorites, toggleFavorite, isFavorite } from "@/lib/favorites";
 import PressableSurface from "@/components/PressableSurface";
+import SpeciesCard from "@/components/species/SpeciesCard";
+import { speciesOfGuideItem } from "@/lib/species";
 
 function getDangerColor(level: string): string {
   switch (level) {
@@ -90,6 +92,7 @@ export default function GuideDetailScreen() {
     setFavorites(updated);
   };
 
+  const pictures = speciesOfGuideItem(id);
   const favorited = id ? isFavorite(id, favorites) : false;
   const dangerColor = getDangerColor(dangerLevel || "");
   const dangerLabel = getDangerLabel(dangerLevel || "");
@@ -144,6 +147,12 @@ export default function GuideDetailScreen() {
           <Text style={styles.itemName}>{name}</Text>
         </Animated.View>
 
+        {pictures.length > 0 && (
+          <View {...(Platform.OS === "web" ? { dir: "rtl" } : {})} style={styles.pictures}>
+            {pictures.map((s) => <SpeciesCard key={s.id} species={s} />)}
+          </View>
+        )}
+
         <Animated.View entering={FadeInDown.delay(100).duration(500)} style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="information-circle-outline" size={18} color={Colors.primary.green} />
@@ -177,6 +186,12 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 14,
     paddingTop: 16,
+  },
+  pictures: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+    marginBottom: 20,
   },
   headerSection: {
     marginBottom: 24,

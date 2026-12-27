@@ -63,6 +63,9 @@ export default function HomeScreen() {
             <HomeTile title="إحتياجات الرحلة" subtitle="قوائم التجهيز" icon="briefcase-outline" onPress={() => router.push("/prep-gear")} />
             <HomeTile title="معلومات تهمك" subtitle="كائنات ونباتات ومخاطر" icon="leaf-outline" onPress={() => router.push("/(tabs)/guide")} />
           </View>
+          <View style={styles.row}>
+            <HomeTile title="رحلتك" subtitle="شف وش ممكن تقابل، ونزّل الصور قبل ما تطلع" icon="images-outline" onPress={() => router.push("/trip")} />
+          </View>
 
           <SectionTitle>وأنت في البر</SectionTitle>
           <View style={styles.row}>

@@ -9,6 +9,7 @@ import {
   I18nManager,
 } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Colors from "@/constants/colors";
@@ -117,6 +118,10 @@ export default function SettingsScreen() {
             <Text style={styles.aboutNote}>
               جميع المعلومات استرشادية. في حالة الطوارئ اتصل بالجهات الرسمية.
             </Text>
+            <View style={styles.aboutDivider} />
+            <Text accessibilityRole="link" style={styles.aboutLink} onPress={() => router.push("/photo-credits")}>
+              مين صوّر صور الحيوانات والنباتات؟
+            </Text>
           </View>
         </View>
       </ScrollView>
@@ -209,6 +214,15 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: Colors.card.border,
     marginVertical: 14,
+  },
+  aboutLink: {
+    paddingVertical: 10,
+    fontFamily: "Cairo_600SemiBold",
+    fontSize: 14,
+    lineHeight: 24,
+    color: "#2B5D8A",
+    textAlign: "right",
+    writingDirection: "rtl",
   },
   aboutNote: {
     fontFamily: "Cairo_400Regular",

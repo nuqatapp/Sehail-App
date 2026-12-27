@@ -18,6 +18,7 @@ import Colors from "@/constants/colors";
 import wisdomData from "@/data/wisdom.json";
 import LogoHeader from "@/components/LogoHeader";
 import PressableSurface from "@/components/PressableSurface";
+import HomeTile from "@/components/home/HomeTile";
 import { getReadItems, isRead } from "@/lib/read-tracker";
 
 const fieldGuide = wisdomData.categories.fieldGuide;
@@ -131,6 +132,16 @@ export default function GuideScreen() {
           ))}
         </ScrollView>
 
+        <View style={styles.photosRow}>
+          <HomeTile
+            filled
+            title="شفها بالصور"
+            subtitle="حيوانات ونباتات رحلتك"
+            icon="images"
+            onPress={() => router.push("/trip")}
+          />
+        </View>
+
         {currentSection?.items.map((item: any, index: number) => {
           const envIcon = item.environment === "land" ? "sunny-outline" : item.environment === "sea" ? "water-outline" : null;
           return (
@@ -219,6 +230,10 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 14,
+  },
+  photosRow: {
+    flexDirection: "row",
+    marginBottom: 14,
   },
   screenTitle: {
     fontFamily: "Cairo_700Bold",

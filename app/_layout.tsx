@@ -148,6 +148,39 @@ function RootLayoutNav() {
         }}
       />
       <Stack.Screen
+        name="trip"
+        options={{
+          headerShown: true,
+          headerTitle: "رحلتك",
+          headerStyle: { backgroundColor: Colors.primary.green },
+          headerTintColor: Colors.primary.gold,
+          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
+        name="species"
+        options={{
+          headerShown: true,
+          headerTitle: "انتبه منه",
+          headerStyle: { backgroundColor: Colors.primary.green },
+          headerTintColor: Colors.primary.gold,
+          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
+        name="photo-credits"
+        options={{
+          headerShown: true,
+          headerTitle: "مين صوّر",
+          headerStyle: { backgroundColor: Colors.primary.green },
+          headerTintColor: Colors.primary.gold,
+          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
         name="settings"
         options={{
           headerShown: true,

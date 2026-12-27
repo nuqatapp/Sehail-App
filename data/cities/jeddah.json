@@ -6,7 +6,7 @@
   "checked": "2026-12-27",
   "activities": [
     {
-      "id": "sea",
+      "id": "sea", "trip": { "region": "makkah", "habitat": "sea" },
       "title": "البحر",
       "line": "سباحة ومشي وغوص",
       "icon": "water",
@@ -27,7 +27,7 @@
       "watchOut": ["fg13", "fg14", "fg16", "fg17", "fg18"]
     },
     {
-      "id": "hike",
+      "id": "hike", "trip": { "region": "makkah", "habitat": "mountain" },
       "title": "الهايكنج",
       "line": "صخور سوداء وجبال قريبة",
       "icon": "walk",

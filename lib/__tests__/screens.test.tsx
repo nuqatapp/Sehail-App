@@ -33,6 +33,13 @@ const mockLocation = {
   Accuracy: { Low: 2, High: 4 },
 };
 jest.mock("expo-location", () => mockLocation);
+const mockKept = new Set<string>();
+jest.mock("@/lib/photo-store", () => ({
+  savedPhotos: async () => [...mockKept],
+  savePhoto: async (photo: { file: string }) => void mockKept.add(photo.file),
+  removePhotos: async (files: string[]) => files.forEach((f) => mockKept.delete(f)),
+  savedPhotoAddress: (file: string) => `file:///${file}`,
+}));
 
 afterEach(() => {
   cleanup();
@@ -45,7 +52,7 @@ const load = (path: string) => (jest.requireActual(path) as { default: React.Com
 describe("every screen opens", () => {
   test.each([
     "(tabs)/index", "(tabs)/emergency", "(tabs)/guide", "(tabs)/stories", "where-am-i", "how-to", "first-five",
-    "prep-gear", "quick-id", "compass", "star-guide", "quiz", "badges", "favorites", "settings",
+    "prep-gear", "quick-id", "compass", "star-guide", "quiz", "badges", "favorites", "settings", "trip", "species", "photo-credits",
   ])("%s", async (name) => {
     const Screen = load(`../../app/${name}`);
     render(<Screen />);
@@ -57,7 +64,9 @@ test("the page of one danger opens", async () => {
   mockParams = { id: "fg14", name: "سمكة الحجر", description: "وصف", action: "تصرف", source: "مصدر", dangerLevel: "high" };
   const Screen = load("../../app/guide-detail");
   render(<Screen />);
-  await waitFor(() => screen.getByText("سمكة الحجر"));
+  await waitFor(() => screen.getByText("تصرف"));
+  // Its picture card carries the same name.
+  expect(screen.getAllByText("سمكة الحجر")).toHaveLength(2);
 });
 
 describe("وين أنا؟", () => {
@@ -97,4 +106,71 @@ test("كيف تسوي؟ switches between the two guides", () => {
   screen.getByText("دخّل الطرف في الحلقة من تحت لفوق.");
   fireEvent.press(screen.getByLabelText("وين تروح زبالتك؟"));
   screen.getByText("كل شي جبته معك يرجع معك، حتى بقايا الأكل.");
+});
+
+describe("رحلتك", () => {
+  test("shows the size, downloads, then removes", async () => {
+    mockParams = { habitat: "sea", region: "makkah" };
+    const Screen = load("../../app/trip");
+    render(<Screen />);
+    const download = await waitFor(() => screen.getByLabelText(/^نزّل الصور، .* ميجا$/));
+    screen.getByLabelText("افتح سمكة الحجر");
+    expect(screen.queryByLabelText("افتح العقرب الأصفر")).toBeNull();
+    fireEvent.press(download);
+    await waitFor(() => screen.getByText("صور رحلتك في جوالك"));
+    expect(mockKept.size).toBeGreaterThan(0);
+    fireEvent.press(screen.getByLabelText(/^احذف صور/));
+    await waitFor(() => screen.getByLabelText(/^نزّل الصور/));
+    expect(mockKept.size).toBe(0);
+  });
+
+  test("moving from the sea to the desert keeps the region, and Riyadh has no sea", async () => {
+    mockParams = { habitat: "desert", region: "riyadh" };
+    const Screen = load("../../app/trip");
+    render(<Screen />);
+    fireEvent.press(screen.getByLabelText("البحر"));
+    expect(screen.queryByLabelText("الرياض")).toBeNull();
+    screen.getByLabelText("افتح سمكة الحجر");
+  });
+});
+
+describe("one animal or plant", () => {
+  const open = async (id: string) => {
+    mockParams = { id };
+    const Screen = load("../../app/species");
+    render(<Screen />);
+    await waitFor(() => screen.getByText("المصادر"));
+  };
+
+  test("photos, photographer, first step and 997", async () => {
+    await open("horned_viper");
+    expect(screen.getAllByLabelText("صورة الأفعى المقرنة")).toHaveLength(2);
+    expect(screen.getAllByText(/^تصوير /)).toHaveLength(2);
+    screen.getByText("أول خطوة");
+    screen.getByLabelText("اتصل بالإسعاف 997");
+  });
+
+  test("no first step is shown where no health source gives one", async () => {
+    await open("camel_spider");
+    expect(screen.queryByText("أول خطوة")).toBeNull();
+  });
+
+  test("with no photo, the words are still there", async () => {
+    await open("arabian_cobra");
+    screen.getByText("ما لقينا صورة نقدر نستخدمها. اقرأ الوصف زين.");
+  });
+
+  test("with no internet the tiny picture stays and a line says why", async () => {
+    await open("wolf");
+    fireEvent(screen.getByLabelText("صورة الذئب العربي"), "error", { nativeEvent: { error: "offline" } });
+    screen.getByText("الصورة الكبيرة تحتاج نت، أو نزّلها قبل الرحلة.");
+  });
+});
+
+test("الحرمل in the guide shows both plants", async () => {
+  mockParams = { id: "fg7", name: "الحرمل", description: "وصف", action: "تصرف", source: "مصدر", dangerLevel: "medium" };
+  const Screen = load("../../app/guide-detail");
+  render(<Screen />);
+  await waitFor(() => screen.getByLabelText("افتح الحرمل"));
+  screen.getByLabelText("افتح الحرمل الأبيض الزهر");
 });

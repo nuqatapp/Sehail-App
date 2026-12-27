@@ -6,7 +6,7 @@
   "checked": "2026-12-27",
   "activities": [
     {
-      "id": "hike",
+      "id": "hike", "trip": { "region": "riyadh", "habitat": "desert" },
       "title": "الهايكنج",
       "line": "جبال طويق ووادي حنيفة",
       "icon": "walk",
@@ -23,7 +23,7 @@
       "watchOut": ["fg1", "fg2", "fg10", "fg9"]
     },
     {
-      "id": "camp",
+      "id": "camp", "trip": { "region": "riyadh", "habitat": "desert" },
       "title": "البر والكشتة",
       "line": "رمال حمراء ودهناء",
       "icon": "bonfire",

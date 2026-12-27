@@ -8,6 +8,7 @@
  */
 import jeddah from "../data/cities/jeddah.json";
 import riyadh from "../data/cities/riyadh.json";
+import type { Habitat } from "./species";
 import { distanceKm, LatLng, nearestTowns, Town, TOWNS } from "./geo";
 
 export interface GuideLine {
@@ -29,6 +30,8 @@ export interface Activity {
   line: string;
   icon: string;
   environment: "sea" | "land";
+  /** Which animals and plants to show: see lib/species.ts. */
+  trip: { region: string; habitat: Habitat };
   places: GuidePlace[];
   rules: GuideLine[];
   /** Ids of dangers in the field guide (data/wisdom.json). */

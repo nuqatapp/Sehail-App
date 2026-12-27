@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import Colors from "@/constants/colors";
 import PressableSurface from "@/components/PressableSurface";
 import { Activity, mapLink } from "@/lib/city-guides";
+import { router } from "expo-router";
 import { findGuideItem, openGuideItem } from "@/lib/guide-items";
 
 const LOOK = {
@@ -71,6 +72,16 @@ export default function ActivityCard({ activity }: { activity: Activity }) {
             ) : null;
           })}
         </View>
+        <PressableSurface
+          dir="rtl"
+          accessibilityLabel={`حيوانات ونباتات ${activity.title} بالصور`}
+          baseStyle={[styles.photos, { backgroundColor: color }]}
+          pressedStyle={styles.pressed}
+          onPress={() => router.push({ pathname: "/trip", params: activity.trip })}
+        >
+          <Ionicons name="images" size={20} color="#FFFFFF" />
+          <Text style={styles.photosText}>حيوانات ونباتات المكان بالصور</Text>
+        </PressableSurface>
       </View>
     </View>
   );
@@ -118,5 +129,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  photos: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    minHeight: 50,
+    marginTop: 12,
+    borderRadius: 16,
+  },
+  photosText: { fontFamily: "Cairo_700Bold", fontSize: 15, lineHeight: 26, color: "#FFFFFF" },
   chipText: { fontFamily: "Cairo_600SemiBold", fontSize: 14, lineHeight: 24, color: "#8E2015" },
 });

@@ -4,7 +4,7 @@ A light Arabic guide for people going to the desert, the mountains or the sea in
 what to pack, what is dangerous, what to do in the first five minutes, and who to call.
 
 **The app works with no internet.** All words, drawings and the place list ship inside it. Only big
-files (photos, video) will be online, with a download before a trip.
+files (photos) are online, with a download before a trip and one tap to remove them after.
 Nothing about the person is sent anywhere.
 
 ## Where things are
@@ -14,6 +14,8 @@ Nothing about the person is sent anywhere.
 | Words, tips, checklists, stories, quiz | `data/wisdom.json` (no code) |
 | What to do in a city | `data/cities/`, one file per city (no code). Add new files to `lib/city-guides.ts` |
 | Picture guides (knot, waste) | `scripts/drawings/`, then run `make_guides.py` |
+| Dangerous animals and plants, and their photos | the photo set, then run `scripts/data/build_species.py`. Do not edit `data/species.json` by hand |
+| Trip downloads | `lib/trips.ts` (rules), `lib/photo-store.ts` (phone), `lib/photo-store.web.ts` (web) |
 | Towns and region borders | `data/saudi-places.json`, made by `scripts/data/` |
 | Which emergency number shows in which region | `lib/emergency-numbers.ts` and the `emergency` part of `data/wisdom.json` |
 | A screen | `app/` (one file per screen) |

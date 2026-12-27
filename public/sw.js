@@ -3,7 +3,9 @@
  * Internet first, so a new upload shows at once; the saved copy is used only
  * when there is no connection.
  */
-const CACHE = "sehail-test-1";
+const CACHE = "sehail-test-2";
+/** Photos of a trip. Filled and emptied only by the app: lib/photo-store.web.ts. */
+const TRIP_PHOTOS = "sehail-trip-photos";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -14,7 +16,9 @@ self.addEventListener("install", (event) => {
       await cache.put("/", page);
       // Save the scripts and styles the page names, so the first visit is enough.
       const files = [...html.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1]);
-      await Promise.allSettled(files.map((file) => cache.add(file)));
+      // The packed test version also lists its small files: icons, fonts, tiny pictures.
+      const list = await fetch("/offline-files.json").then((r) => r.json()).catch(() => []);
+      await Promise.allSettled([...new Set([...files, ...list])].map((file) => cache.add(file)));
     }),
   );
 });
@@ -23,14 +27,25 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+      .then((names) => Promise.all(names.filter((n) => n !== CACHE && n !== TRIP_PHOTOS).map((n) => caches.delete(n))))
       .then(() => self.clients.claim()),
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  const address = new URL(request.url);
+  if (request.method !== "GET" || address.origin !== location.origin) return;
+  if (address.pathname.startsWith("/photos/")) {
+    // The saved copy, or the internet. A photo that was only looked at is not kept.
+    event.respondWith(
+      caches
+        .open(TRIP_PHOTOS)
+        .then((store) => store.match(request))
+        .then((saved) => saved ?? fetch(request)),
+    );
+    return;
+  }
   event.respondWith(
     fetch(request)
       .then((response) => {

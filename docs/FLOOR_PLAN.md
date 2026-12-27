@@ -10,7 +10,10 @@ flowchart TD
   H --> E[فزعة: numbers]
   H --> W[وين أنا؟ NEW]
   W --> A[Sea, hiking, camping cards] --> GD
+  A --> R
   H --> K[كيف تسوي؟ NEW]
+  H --> R[رحلتك NEW: photos for a trip] --> SP[One animal or plant NEW]
+  R --> CR[Photo credits NEW]
   H --> F[أول ٥ دقائق]
   H --> P[إحتياجات الرحلة]
   H --> G[معلومات تهمك] --> GD[Item details]
@@ -21,7 +24,8 @@ flowchart TD
   H --> Z[اختبر معلوماتك]
   H --> B[إنجازاتي]
   H --> V[المفضلة] --> GD
-  H --> X[الإعدادات]
+  GD --> SP
+  H --> X[الإعدادات] --> CR
 ```
 
 ## What each screen reads and saves
@@ -31,6 +35,9 @@ flowchart TD
 | Home | tips, season (`lib/seasons.ts`) | `sehail_streak`, `sehail_new_tips_count` |
 | وين أنا؟ | `data/cities/*.json`, `saudi-places.json`, `lib/city-guides.ts`, `lib/sun.ts`, `lib/emergency-numbers.ts` | nothing |
 | كيف تسوي؟ | `data/how-to.json`, made by `scripts/drawings/` | nothing |
+| رحلتك | `data/species.json`, `lib/trips.ts` | `sehail_photo_trips`, and the photos of each saved trip |
+| One animal or plant | `data/species.json`, tiny pictures in `assets/species/` | nothing |
+| Photo credits | `data/photo-credits.json` | nothing |
 | البوصلة | nothing | `sehail_saved_points` |
 | إحتياجات الرحلة | checklists | `sehail_checklist`, `sehail_trips_completed`, `sehail_completed_envs` |
 | فزعة, أول ٥ دقائق | numbers and steps | nothing |
@@ -42,32 +49,37 @@ flowchart TD
 
 | Connection | State |
 | --- | --- |
-| Internet | None needed. The map buttons send only the name of the place to Google Maps |
+| Internet | None needed. Full photos of animals and plants load from the photo host, or are downloaded before a trip. The map buttons send only the name of the place to Google Maps |
 | Location | Only after a tap. وين أنا؟ asks once for a rough place and sends nothing. فزعة has an older button that puts the exact place in a text message, which the person sends themselves |
 | Database | None. `src/services`, `supabase/` and `server/` are early sketches that no screen uses |
 
-## Photos for a trip: the plan (not built yet)
+## Photos for a trip
 
 Areej's rule (27 December 2026): the whole app works offline. Only big files, such as photos and video,
 are online. Before a trip the person downloads them, and removes them afterwards.
 
 ```mermaid
 flowchart LR
-  T[Pick a trip: Riyadh + hiking] --> S[Show the size] --> D[Download] --> O[Use with no internet]
+  T[Pick: sea + Jeddah] --> S[Show the size] --> D[Download] --> O[Use with no internet]
   O --> R[Remove from my phone] --> N[Photos stay online]
 ```
 
 | Question | Answer |
 | --- | --- |
-| What is in a pack | Photos only. Words and drawings are always inside the app |
-| Which packs | One per place type (desert, sea, mountain) and one per city |
-| What a trip downloads | Its place type and its city. A pack two trips need is stored once |
-| Removing a trip | Deletes a pack only when no other saved trip needs it |
-| No photo on the phone | The item still shows its words. With internet, the photo loads as usual |
-| Where packs live | Plain files on a web host. No database, no accounts |
-| A new version | `index.json` lists each pack with version, size and checksum. The app offers the update, never forces it |
-| A download is cut off | Files go to a temporary folder first and are checked. The trip turns ready only when all are there. Trying again fetches only what is missing |
-| On the phone | `expo-file-system` for files, AsyncStorage for the list of saved trips |
+| What is inside the app | All words for 46 animals and plants, and one tiny picture of each (0.28 MB for all 44) |
+| What is online | 66 full photos, 5.1 MB together, in `public/photos/` |
+| What a trip downloads | The photos of what lives in that kind of place in that region. The size shows first |
+| Two trips share a photo | It is stored once, and deleted only when no saved trip needs it |
+| A download is cut off | The trip is not marked ready. Trying again fetches only what is missing |
+| A damaged file | On the phone the md5 is checked, on the web the size. A bad file is thrown away |
+| A new photo version | The file name holds a piece of its checksum, so a changed photo has a new name. Old files are cleaned at the next download or removal |
+| No photo on the phone | With internet the photo loads as usual and is not kept. Without it, the tiny picture stays and a line says why |
+| Where on the phone | A folder in the app's documents (`lib/photo-store.ts`). The phone may empty its cache during a trip, so the cache is not used |
+| On the web version | The browser's own store (`lib/photo-store.web.ts`), read by `public/sw.js` when offline |
+| Where the photos come from | `scripts/data/build_species.py` turns the approved set into these files. All are CC BY 4.0 or CC0 and are credited in the app |
+
+**No first step is written for the camel spider and the fire coral**, because no health source we found gives one.
+A test stops anyone from filling it with a guess.
 
 Cost, checked 27 December 2026:
 
@@ -78,7 +90,8 @@ Cost, checked 27 December 2026:
 
 Sources: docs.netlify.com, credit-based pricing plans and how credits work; developers.cloudflare.com, Pages limits and Functions pricing.
 
-Waiting for: photos with a licence that allows them, approved by Areej.
+**Before the stores:** choose the final photo host (it needs an account) and set `EXPO_PUBLIC_PHOTO_HOST` when building. Until then the phone
+build points at the test site.
 
 ## Database tables
 
