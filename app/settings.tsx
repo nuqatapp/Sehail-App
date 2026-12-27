@@ -11,16 +11,12 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { router } from "expo-router";
 import Colors from "@/constants/colors";
-import PressableSurface from "@/components/PressableSurface";
 import SehailIcon from "@/components/brand/SehailIcon";
 import SehailName from "@/components/brand/SehailName";
-import { useLogo } from "@/lib/logo-choice";
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
-  const { logo } = useLogo();
   const [weatherAlerts, setWeatherAlerts] = useState(true);
   const [dailyTips, setDailyTips] = useState(true);
 
@@ -58,8 +54,8 @@ export default function SettingsScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.logoSection}>
-          <SehailIcon option={logo} size={88} />
-          <SehailName height={64} color={Colors.primary.green} />
+          <SehailIcon size={96} />
+          <SehailName size={34} color={Colors.primary.green} />
           <Text style={styles.tagline}>إذا طلع سهيل لا تأمن السيل</Text>
           <Text style={styles.version}>النسخة 1.0.0</Text>
         </View>
@@ -103,19 +99,6 @@ export default function SettingsScreen() {
             </View>
             <Ionicons name="sparkles-outline" size={22} color={Colors.primary.gold} />
           </View>
-        </View>
-
-        <View style={styles.sectionContainer}>
-          <Text style={styles.sectionLabel}>للتجربة فقط</Text>
-          <PressableSurface
-            dir="rtl"
-            accessibilityLabel="جرّبي الشعارات الأربعة"
-            baseStyle={styles.settingRow}
-            onPress={() => router.push("/logo-lab")}
-          >
-            <Text style={styles.settingTitle}>جرّبي الشعارات الأربعة</Text>
-            <Ionicons name="color-palette-outline" size={22} color={Colors.primary.gold} />
-          </PressableSurface>
         </View>
 
         <View style={styles.sectionContainer}>

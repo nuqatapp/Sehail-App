@@ -1,16 +1,15 @@
-# Sehail logo files
+# Sehail logo
 
-Four options, waiting for Areej's choice (27 December 2026). All start from her gold star.
+Areej's gold star is the logo (her choice, 27 December 2026). There are no other versions.
 
-| File | Idea |
+| File | Use |
 | --- | --- |
-| `icon-1.svg` | Her star, thicker line, S kept |
-| `icon-2.svg` | Solid star, light and shade, no letter |
-| `icon-3.svg` | Letter sin as dunes and a valley, Suhail above it. Recommended, and used in this branch |
-| `icon-4.svg` | The name, with the star on the lam |
+| `source/sehail-logo-original.png` | Her picture. Everything else comes from it |
+| `sehail-logo.svg` | The star on black, sharp at any size |
+| `sehail-star.svg` | The star alone, for dark backgrounds |
 
-`mark-N.svg` is the same drawing without its background.
+- The phone icon (`assets/images/icon.png`) is the same drawing with a narrower black border, so the star is easy to see.
+- Inside the app, `components/brand/SehailIcon.tsx` draws the same star.
+- On light screens the star keeps its black square, because pale gold is hard to see on white.
 
-`source/` holds the small Python scripts that draw everything. They need the fonts Reem Kufi and
-Alexandria (Google Fonts, Open Font License) in `source/fonts/`, and the packages `cairosvg`,
-`uharfbuzz` and `pillow`. `appicons.py` writes the phone icons; change `N` there to the chosen number.
+To change the logo, put the new picture in `source/`, then run `trace_logo.py` and `make_files.py`.

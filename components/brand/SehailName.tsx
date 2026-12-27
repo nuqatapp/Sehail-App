@@ -1,22 +1,17 @@
 import React from "react";
-import Svg, { Path } from "react-native-svg";
-import { NAME, NAME_BOX } from "./logoPaths";
+import { StyleSheet, Text } from "react-native";
 
 export interface SehailNameProps {
-  height: number;
+  /** Letter size in points. */
+  size: number;
   color?: string;
 }
 
-/** The word سهيل with the gold star standing on the lam. */
-export default function SehailName({ height, color = "#EFCF7E" }: SehailNameProps) {
-  return (
-    <Svg
-      width={(height * NAME_BOX.width) / NAME_BOX.height}
-      height={height}
-      viewBox={`${NAME_BOX.x} ${NAME_BOX.y} ${NAME_BOX.width} ${NAME_BOX.height}`}
-      accessibilityLabel="سهيل"
-    >
-      <Path d={NAME} fill={color} />
-    </Svg>
-  );
+/** The word سهيل in the app's own font, to stand beside the logo. */
+export default function SehailName({ size, color = "#EFCF7E" }: SehailNameProps) {
+  return <Text style={[styles.name, { fontSize: size, lineHeight: size * 1.7, color }]}>سهيل</Text>;
 }
+
+const styles = StyleSheet.create({
+  name: { fontFamily: "Cairo_700Bold", writingDirection: "rtl" },
+});

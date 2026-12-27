@@ -6,7 +6,6 @@ import Svg, { Circle, Path } from "react-native-svg";
 import PressableSurface from "@/components/PressableSurface";
 import SehailIcon from "@/components/brand/SehailIcon";
 import SehailName from "@/components/brand/SehailName";
-import { useLogo } from "@/lib/logo-choice";
 import { currentSeason } from "@/lib/seasons";
 
 type Phase = "dawn" | "day" | "dusk" | "night";
@@ -52,7 +51,6 @@ export interface SkyHeroProps {
  * the main action. Drawn with code, so it adds no picture files to the app.
  */
 export default function SkyHero({ topInset, onPrepare, onSettings }: SkyHeroProps) {
-  const { logo } = useLogo();
   const now = new Date();
   const phase = skyPhase(now.getHours());
   const season = currentSeason(now);
@@ -75,8 +73,8 @@ export default function SkyHero({ topInset, onPrepare, onSettings }: SkyHeroProp
 
       <View style={styles.topRow}>
         <View style={styles.brand}>
-          <SehailIcon option={logo} size={48} />
-          <SehailName height={50} />
+          <SehailIcon size={58} tile={false} />
+          <SehailName size={28} />
         </View>
         <PressableSurface dir="rtl" accessibilityLabel="فتح الإعدادات" hitSlop={10} baseStyle={styles.settings} onPress={onSettings}>
           <Ionicons name="settings-outline" size={21} color="#FFFFFF" />

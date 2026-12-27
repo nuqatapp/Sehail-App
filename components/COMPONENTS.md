@@ -136,7 +136,7 @@ This folder contains the app's reusable UI and infrastructure components.
 ## LogoHeader
 
 The app icon and the name سهيل at the top of the inner tabs. Takes no props: the logo comes from
-`useLogo()` in `lib/logo-choice.tsx`.
+`components/brand/SehailIcon.tsx`.
 
 ```tsx
 <LogoHeader />

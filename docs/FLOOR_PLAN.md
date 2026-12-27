@@ -19,7 +19,7 @@ flowchart TD
   H --> Z[اختبر معلوماتك]
   H --> B[إنجازاتي]
   H --> V[المفضلة] --> GD
-  H --> X[الإعدادات] --> L[تجربة الشعار TEST ONLY]
+  H --> X[الإعدادات]
 ```
 
 ## What each screen reads and saves
@@ -34,7 +34,6 @@ flowchart TD
 | Guide, stories, quick ID | guide and stories | `sehail_read_items`, `sehail_favorites` |
 | Quiz, badges | questions | `sehail_quiz_scores`, `sehail_badges` |
 | Settings | nothing | `sehail_settings` |
-| Logo test | nothing | `sehail_test_logo` (goes away with the test) |
 
 ## Connections to the outside
 
@@ -55,4 +54,4 @@ build `users`, because Sehail needs no account.
 - Changing an item `id` in `wisdom.json` breaks saved favourites, read marks and checklists for people who already have the app.
 - `callNumbers` in `wisdom.json` and `lib/emergency-numbers.ts` must agree.
 - `وين أنا؟` and `البوصلة` share the same saved places.
-- The icon on the phone is a picture made at build time. The logo test switches only the logo inside the app.
+- The icon on the phone is a picture made at build time. To change the logo, follow `assets/brand/README.md`.

@@ -49,7 +49,6 @@ data/
 constants/
   colors.ts             - Theme colors
 assets/images/
-  sehail-logo.png       - Gold star logo
   ad-banner.jpg         - Ad banner image
 ```
 

@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { I18nManager, Platform, StyleSheet, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -11,7 +10,6 @@ import Animated, {
 } from "react-native-reanimated";
 import SehailIcon from "@/components/brand/SehailIcon";
 import SehailName from "@/components/brand/SehailName";
-import { useLogo } from "@/lib/logo-choice";
 
 /**
  * Props for the Sehail splash experience.
@@ -45,7 +43,6 @@ export default function AppSplash({
   logoAccessibilityLabel = "شعار تطبيق سهيل",
   testID,
 }: AppSplashProps) {
-  const { logo } = useLogo();
   const logoScale = useSharedValue(0.7);
   const logoOpacity = useSharedValue(0);
   const nameOpacity = useSharedValue(0);
@@ -107,13 +104,12 @@ export default function AppSplash({
       testID={testID}
       style={[styles.container, screenStyle]}
     >
-      <LinearGradient colors={["#020F0B", "#06301F", "#0B7043"]} style={StyleSheet.absoluteFill} />
       <View style={styles.content}>
         <Animated.View style={[styles.logoContainer, logoStyle]}>
-          <SehailIcon option={logo} size={104} accessibilityLabel={logoAccessibilityLabel} />
+          <SehailIcon size={190} tile={false} accessibilityLabel={logoAccessibilityLabel} />
         </Animated.View>
         <Animated.View style={[styles.name, nameStyle]}>
-          <SehailName height={84} />
+          <SehailName size={40} />
         </Animated.View>
         <View style={styles.taglineContainer}>
           <Animated.Text style={[styles.tagline, line1Style]}>
@@ -129,7 +125,7 @@ export default function AppSplash({
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "#06301F",
+    backgroundColor: "#000000",
     zIndex: 100,
     justifyContent: "center",
     alignItems: "center",
@@ -144,7 +140,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   name: {
-    marginBottom: 20,
+    marginBottom: 8,
   },
   taglineContainer: {
     alignItems: "center",

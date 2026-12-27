@@ -11,7 +11,6 @@ import { useFonts, Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold } from "@e
 import { StatusBar } from "expo-status-bar";
 import Colors from "@/constants/colors";
 import AppSplash from "@/components/AppSplash";
-import { LogoProvider } from "@/lib/logo-choice";
 import { keepWorkingOffline } from "@/lib/web-offline";
 
 I18nManager.allowRTL(true);
@@ -134,17 +133,6 @@ function RootLayoutNav() {
         }}
       />
       <Stack.Screen
-        name="logo-lab"
-        options={{
-          headerShown: true,
-          headerTitle: "تجربة الشعار",
-          headerStyle: { backgroundColor: Colors.primary.green },
-          headerTintColor: Colors.primary.gold,
-          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
-          presentation: "card",
-        }}
-      />
-      <Stack.Screen
         name="settings"
         options={{
           headerShown: true,
@@ -187,11 +175,9 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <KeyboardProvider>
-            <LogoProvider>
-              <StatusBar style="dark" />
-              <RootLayoutNav />
-              {showSplash && <AppSplash onFinish={handleSplashFinish} />}
-            </LogoProvider>
+            <StatusBar style="dark" />
+            <RootLayoutNav />
+            {showSplash && <AppSplash onFinish={handleSplashFinish} />}
           </KeyboardProvider>
         </GestureHandlerRootView>
       </QueryClientProvider>
