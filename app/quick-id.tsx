@@ -8,7 +8,7 @@ import {
   Platform,
   I18nManager,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { openGuideItem } from "@/lib/guide-items";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";

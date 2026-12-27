@@ -10,7 +10,7 @@ import {
   View,
   ViewProps,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import PressableSurface from "@/components/PressableSurface";
 import {
   ColorTokens,

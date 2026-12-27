@@ -7,7 +7,11 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { queryClient } from "@/lib/query-client";
-import { useFonts, Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold } from "@expo-google-fonts/cairo";
+// Imported one by one: the package's main file would put all eight weights in the app.
+import { Cairo_400Regular } from "@expo-google-fonts/cairo/400Regular";
+import { Cairo_600SemiBold } from "@expo-google-fonts/cairo/600SemiBold";
+import { Cairo_700Bold } from "@expo-google-fonts/cairo/700Bold";
+import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import Colors from "@/constants/colors";
 import AppSplash from "@/components/AppSplash";
