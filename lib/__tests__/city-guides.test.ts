@@ -38,3 +38,7 @@ describe.each(CITY_GUIDES)("the guide of $town", (guide) => {
     guide.activities.flatMap((a) => a.watchOut).forEach((id) => expect(dangers).toContain(id));
   });
 });
+
+test("Riyadh is recognised with its own guide", () => {
+  expect(recognise({ lat: 24.71, lng: 46.68 }).guide?.id).toBe("riyadh");
+});

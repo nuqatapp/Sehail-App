@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "riyadh",
+  "town": "الرياض",
+  "version": 1,
+  "checked": "2026-12-27",
+  "activities": [
+    {
+      "id": "hike",
+      "title": "الهايكنج",
+      "line": "جبال طويق ووادي حنيفة",
+      "icon": "walk",
+      "environment": "land",
+      "places": [
+        { "name": "حافة العالم", "note": "حوالي 100 كم شمال غرب الرياض. آخر الطريق وعر ويحتاج دفع رباعي.", "map": "حافة العالم الرياض", "source": "edge" },
+        { "name": "وادي حنيفة", "note": "ممشى ودراجات بطول 30 كم، من سد العلب في الدرعية.", "map": "وادي حنيفة الدرعية", "source": "hanifah" }
+      ],
+      "rules": [
+        { "text": "حافة العالم ما عليها سياج. ابعد عن الطرف وامسك عيالك.", "source": "edgeTips" },
+        { "text": "روحوا بسيارتين على الأقل. الشبكة تنقطع في الطريق.", "source": "edgeTips" },
+        { "text": "من مايو لسبتمبر، حرارة النهار حوالي 40 وأكثر.", "source": "weather" }
+      ],
+      "watchOut": ["fg1", "fg2", "fg10", "fg9"]
+    },
+    {
+      "id": "camp",
+      "title": "البر والكشتة",
+      "line": "رمال حمراء ودهناء",
+      "icon": "bonfire",
+      "environment": "land",
+      "places": [
+        { "name": "الرمال الحمراء", "note": "كثبان قريبة من الرياض، ودبابات للإيجار.", "map": "الرمال الحمراء الرياض", "source": "red" },
+        { "name": "محمية الملك عبدالعزيز الملكية", "note": "تحتاج تصريح إلكتروني فوري. الدهناء والصمان من 6 الصباح إلى 6 المغرب.", "map": "محمية الملك عبدالعزيز الملكية", "source": "reserve" }
+      ],
+      "rules": [
+        { "text": "في المحمية: امش على الطرق المحددة. لا تحتطب ولا تصيد.", "source": "reserveRules" },
+        { "text": "النار برا الأماكن المخصصة غرامتها توصل 3,000 ريال.", "source": "fire" }
+      ],
+      "watchOut": ["fg12", "fg11", "fg4", "fg6"]
+    }
+  ],
+  "safety": [
+    { "text": "أكثر مطر الرياض في مارس وأبريل ونوفمبر.", "source": "weather" },
+    { "text": "لو نزل المطر، ابعد عن الأودية ومجاري السيول، ولا تقطعها.", "source": "floods" }
+  ],
+  "sources": {
+    "edge": { "name": "سعوديبيديا: حافة العالم", "url": "https://saudipedia.com/ما-الموقع-المسمى-بـ\"حافة-العالم\"-في-السعودية؟" },
+    "edgeTips": { "name": "Saudi Life Guide: Edge of the World", "url": "https://saudilifeguide.com/edge-of-the-world-riyadh/" },
+    "hanifah": { "name": "المعهد العربي لإنماء المدن: المسار الرياضي ووادي حنيفة", "url": "https://araburban.org/infohub-ar/projects/?id=7590" },
+    "red": { "name": "Lonely Planet: Red Sands", "url": "https://www.lonelyplanet.com/points-of-interest/red-sands/1532498" },
+    "reserve": { "name": "أخبار 24، 20 نوفمبر 2026: ضوابط التنزه في المحمية", "url": "https://www.akhbaar24.com/محليات/ضوابط-جديدة-للتنزه-في-محمية-الملك-عبدالعزيز-776365" },
+    "reserveRules": { "name": "أحوال، 24 نوفمبر 2026: ضوابط المحمية", "url": "https://ahwal.sa/archives/288247" },
+    "weather": { "name": "Climates to Travel: مناخ الرياض", "url": "https://climatestotravel.com/climate/saudi-arabia/riyadh" },
+    "floods": { "name": "سبق، 22 أكتوبر 2026: الدفاع المدني والسيول", "url": "https://sabq.org/article/gtn0rep" },
+    "fire": { "name": "سبق، 10 ديسمبر 2026: الأمن البيئي وغرامة النار", "url": "https://sabq.org/article/bq7fm2k" }
+  }
+}

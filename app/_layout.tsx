@@ -133,6 +133,17 @@ function RootLayoutNav() {
         }}
       />
       <Stack.Screen
+        name="how-to"
+        options={{
+          headerShown: true,
+          headerTitle: "كيف تسوي؟",
+          headerStyle: { backgroundColor: Colors.primary.green },
+          headerTintColor: Colors.primary.gold,
+          headerTitleStyle: { fontFamily: "Cairo_700Bold" },
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
         name="settings"
         options={{
           headerShown: true,

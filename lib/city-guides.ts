@@ -1,11 +1,13 @@
 /**
  * What to do in a city: places, rules and dangers.
  *
- * One file per city in data/cities, all in the same shape. The same shape is
- * used for guides inside the app and for guides downloaded before a trip.
- * Every line names its source, and each file says when it was last checked.
+ * One file per city in data/cities, all in the same shape and all inside the
+ * app, so every city works with no internet. To add a city, copy a file and add
+ * it to CITY_GUIDES. Every line names its source, and each file says when it
+ * was last checked.
  */
 import jeddah from "../data/cities/jeddah.json";
+import riyadh from "../data/cities/riyadh.json";
 import { distanceKm, LatLng, nearestTowns, Town, TOWNS } from "./geo";
 
 export interface GuideLine {
@@ -45,7 +47,7 @@ export interface CityGuide {
   sources: Record<string, { name: string; url: string }>;
 }
 
-export const CITY_GUIDES: CityGuide[] = [jeddah as unknown as CityGuide];
+export const CITY_GUIDES: CityGuide[] = [jeddah, riyadh] as unknown as CityGuide[];
 
 export const townOf = (guide: CityGuide): Town => TOWNS.find((t) => t.name === guide.town)!;
 

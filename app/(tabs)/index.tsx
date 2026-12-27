@@ -66,7 +66,10 @@ export default function HomeScreen() {
 
           <SectionTitle>وأنت في البر</SectionTitle>
           <View style={styles.row}>
+            <HomeTile title="كيف تسوي؟" subtitle="بالرسم" icon="hand-left-outline" onPress={() => router.push("/how-to")} />
             <HomeTile title="تعرّف بسرعة" subtitle="وش شفت؟" icon="search-outline" onPress={() => router.push("/quick-id")} />
+          </View>
+          <View style={styles.row}>
             <HomeTile title="البوصلة" subtitle="ونقاطك" icon="compass-outline" onPress={() => router.push("/compass")} />
             <HomeTile title="دليل الملاحة" subtitle="بالنجوم" icon="moon-outline" onPress={() => router.push("/star-guide")} />
           </View>
