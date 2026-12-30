@@ -173,46 +173,44 @@ export default function GuideScreen() {
                 });
               }}
             >
-              {isRead(item.id, readItems) && (
-                <View style={styles.readBadge}>
-                  <Ionicons name="checkmark-circle" size={16} color={Colors.text.tertiary} />
-                </View>
-              )}
-              {envIcon && <View style={styles.envBadge}><Ionicons name={envIcon as any} size={14} color={Colors.text.tertiary} /></View>}
               <View style={styles.cardHeader}>
-                <View
-                  style={[
-                    styles.dangerBadge,
-                    { backgroundColor: getDangerColor(item.dangerLevel) + "15" },
-                  ]}
-                >
+                <Text style={styles.cardName}>{item.name}</Text>
+                <View style={styles.cardMarks}>
+                  {isRead(item.id, readItems) && <Ionicons name="checkmark-circle" size={16} color={Colors.text.tertiary} />}
+                  {envIcon && <Ionicons name={envIcon as any} size={14} color={Colors.text.tertiary} />}
                   <View
                     style={[
-                      styles.dangerDot,
-                      { backgroundColor: getDangerColor(item.dangerLevel) },
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      styles.dangerText,
-                      { color: getDangerColor(item.dangerLevel) },
+                      styles.dangerBadge,
+                      { backgroundColor: getDangerColor(item.dangerLevel) + "15" },
                     ]}
                   >
-                    {getDangerLabel(item.dangerLevel)}
-                  </Text>
+                    <View
+                      style={[
+                        styles.dangerDot,
+                        { backgroundColor: getDangerColor(item.dangerLevel) },
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        styles.dangerText,
+                        { color: getDangerColor(item.dangerLevel) },
+                      ]}
+                    >
+                      {getDangerLabel(item.dangerLevel)}
+                    </Text>
+                  </View>
                 </View>
-                <Text style={styles.cardName}>{item.name}</Text>
               </View>
               <Text style={styles.cardDescription} numberOfLines={2}>
                 {item.description}
               </Text>
               <View style={styles.cardFooter}>
+                <Text style={styles.cardSource}>{item.source}</Text>
                 <Ionicons
                   name="chevron-back"
                   size={16}
                   color={Colors.text.tertiary}
                 />
-                <Text style={styles.cardSource}>{item.source}</Text>
               </View>
             </PressableSurface>
           </Animated.View>
@@ -239,14 +237,12 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 28,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   screenSubtitle: {
     fontFamily: "Cairo_400Regular",
     fontSize: 15,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 16,
   },
@@ -314,17 +310,10 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 0 },
   },
-  readBadge: {
-    position: "absolute" as const,
-    top: 8,
-    end: 8,
-    zIndex: 1,
-  },
-  envBadge: {
-    position: "absolute" as const,
-    top: 8,
-    start: 8,
-    zIndex: 1,
+  cardMarks: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
   },
   cardHeader: {
     flexDirection: "row",
@@ -336,6 +325,7 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 17,
     color: Colors.text.primary,
+    flexShrink: 1,
   },
   dangerBadge: {
     flexDirection: "row",
@@ -358,7 +348,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 22,
     marginBottom: 10,
@@ -366,7 +355,7 @@ const styles = StyleSheet.create({
   cardFooter: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 4,
   },
   cardSource: {

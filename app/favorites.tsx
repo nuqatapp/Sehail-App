@@ -127,6 +127,21 @@ export default function FavoritesScreen() {
                 }}
               >
                 <View style={styles.favCardInner}>
+                  <View style={styles.typeBadge}>
+                    <Ionicons
+                      name={item.type === "guide" ? "eye-outline" : "flame-outline"}
+                      size={14}
+                      color={Colors.primary.green}
+                    />
+                  </View>
+                  <View style={styles.favTextContainer}>
+                    <Text style={styles.favTitle}>{item.title}</Text>
+                    {expandedStory !== item.id && (
+                      <Text style={styles.favSubtitle} numberOfLines={1}>
+                        {item.subtitle}
+                      </Text>
+                    )}
+                  </View>
                   <PressableSurface
                     onPress={() => handleRemove(item.id)}
                     accessibilityRole="button"
@@ -139,21 +154,6 @@ export default function FavoritesScreen() {
                   >
                     <Ionicons name="star" size={20} color={Colors.primary.gold} />
                   </PressableSurface>
-                  <View style={styles.favTextContainer}>
-                    <Text style={styles.favTitle}>{item.title}</Text>
-                    {expandedStory !== item.id && (
-                      <Text style={styles.favSubtitle} numberOfLines={1}>
-                        {item.subtitle}
-                      </Text>
-                    )}
-                  </View>
-                  <View style={styles.typeBadge}>
-                    <Ionicons
-                      name={item.type === "guide" ? "eye-outline" : "flame-outline"}
-                      size={14}
-                      color={Colors.primary.green}
-                    />
-                  </View>
                 </View>
                 {item.type === "guide" && (
                   <Ionicons name="chevron-back" size={14} color={Colors.text.tertiary} />
@@ -226,25 +226,23 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 12,
   },
   favTextContainer: {
     flex: 1,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
   favTitle: {
     fontFamily: "Cairo_700Bold",
     fontSize: 15,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   favSubtitle: {
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginTop: 2,
   },
@@ -277,7 +275,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 24,
   },

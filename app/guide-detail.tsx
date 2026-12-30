@@ -108,23 +108,6 @@ export default function GuideDetailScreen() {
       >
         <Animated.View entering={FadeInDown.duration(500)} style={styles.headerSection}>
           <View style={styles.headerTopRow}>
-            <PressableSurface
-              onPress={handleToggleFavorite}
-              accessibilityLabel={favorited ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
-              accessibilityRole="button"
-              accessibilityState={{ selected: favorited }}
-              hitSlop={10}
-              baseStyle={styles.favoriteButton}
-              hoverStyle={styles.favoriteButtonHover}
-              focusStyle={styles.favoriteButtonFocus}
-              pressedStyle={styles.favoriteButtonPressed}
-            >
-              <Ionicons
-                name={favorited ? "star" : "star-outline"}
-                size={24}
-                color={Colors.primary.gold}
-              />
-            </PressableSurface>
             <View
               style={[
                 styles.dangerBanner,
@@ -142,6 +125,23 @@ export default function GuideDetailScreen() {
                 {getDangerLabel(dangerLevel || "")}
               </Text>
             </View>
+            <PressableSurface
+              onPress={handleToggleFavorite}
+              accessibilityLabel={favorited ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
+              accessibilityRole="button"
+              accessibilityState={{ selected: favorited }}
+              hitSlop={10}
+              baseStyle={styles.favoriteButton}
+              hoverStyle={styles.favoriteButtonHover}
+              focusStyle={styles.favoriteButtonFocus}
+              pressedStyle={styles.favoriteButtonPressed}
+            >
+              <Ionicons
+                name={favorited ? "star" : "star-outline"}
+                size={24}
+                color={Colors.primary.gold}
+              />
+            </PressableSurface>
           </View>
 
           <Text style={styles.itemName}>{name}</Text>
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   },
   headerSection: {
     marginBottom: 24,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
   headerTopRow: {
     flexDirection: "row",
@@ -212,7 +212,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 14,
     borderWidth: 1,
-    alignSelf: "flex-end",
   },
   favoriteButton: {
     width: 44,
@@ -239,7 +238,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 28,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   section: {
@@ -263,7 +261,7 @@ const styles = StyleSheet.create({
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 8,
     marginBottom: 10,
   },
@@ -281,14 +279,13 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 15,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 26,
   },
   sourceSection: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
     paddingVertical: 12,
     minHeight: 44,
@@ -297,7 +294,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
 });

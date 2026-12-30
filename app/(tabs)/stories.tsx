@@ -131,7 +131,10 @@ export default function StoriesScreen() {
           ))}
         </ScrollView>
 
-        {filteredStories.map((story, index) => (
+        {filteredStories.map((story, index) => {
+          const environment = (story as { environment?: string }).environment;
+          const envIcon = environment === "land" ? "sunny-outline" : environment === "sea" ? "water-outline" : null;
+          return (
           <Animated.View
             key={story.id}
             entering={FadeInDown.delay(index * 80).duration(400)}
@@ -156,36 +159,9 @@ export default function StoriesScreen() {
                 }
               }}
             >
-              {isRead(story.id, readItems) && (
-                <View style={styles.readBadge}>
-                  <Ionicons name="checkmark-circle" size={16} color={Colors.text.tertiary} />
-                </View>
-              )}
-              {(story as any).environment === "land" && <View style={styles.envBadge}><Ionicons name="sunny-outline" size={14} color={Colors.text.tertiary} /></View>}
-              {(story as any).environment === "sea" && <View style={styles.envBadge}><Ionicons name="water-outline" size={14} color={Colors.text.tertiary} /></View>}
               <View style={styles.storyHeader}>
                 <View style={styles.storyTitleRow}>
                   <View style={styles.storyBadgeRow}>
-                    <PressableSurface
-                      onPress={(e) => {
-                        e.stopPropagation();
-                        handleToggleFavorite(story.id);
-                      }}
-                      accessibilityRole="button"
-                      accessibilityLabel={isFavorite(story.id, favorites) ? `إزالة ${story.title} من المفضلة` : `إضافة ${story.title} إلى المفضلة`}
-                      accessibilityState={{ selected: isFavorite(story.id, favorites) }}
-                      hitSlop={10}
-                      baseStyle={styles.favoriteButton}
-                      hoverStyle={styles.favoriteButtonHover}
-                      focusStyle={styles.favoriteButtonFocus}
-                      pressedStyle={styles.favoriteButtonPressed}
-                    >
-                      <Ionicons
-                        name={isFavorite(story.id, favorites) ? "star" : "star-outline"}
-                        size={18}
-                        color={Colors.primary.gold}
-                      />
-                    </PressableSurface>
                     <View
                       style={[
                         styles.categoryBadge,
@@ -206,6 +182,28 @@ export default function StoriesScreen() {
                         {story.category}
                       </Text>
                     </View>
+                    {envIcon && <Ionicons name={envIcon} size={14} color={Colors.text.tertiary} />}
+                    {isRead(story.id, readItems) && <Ionicons name="checkmark-circle" size={16} color={Colors.text.tertiary} />}
+                    <PressableSurface
+                      onPress={(e) => {
+                        e.stopPropagation();
+                        handleToggleFavorite(story.id);
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={isFavorite(story.id, favorites) ? `إزالة ${story.title} من المفضلة` : `إضافة ${story.title} إلى المفضلة`}
+                      accessibilityState={{ selected: isFavorite(story.id, favorites) }}
+                      hitSlop={10}
+                      baseStyle={styles.favoriteButton}
+                      hoverStyle={styles.favoriteButtonHover}
+                      focusStyle={styles.favoriteButtonFocus}
+                      pressedStyle={styles.favoriteButtonPressed}
+                    >
+                      <Ionicons
+                        name={isFavorite(story.id, favorites) ? "star" : "star-outline"}
+                        size={18}
+                        color={Colors.primary.gold}
+                      />
+                    </PressableSurface>
                   </View>
                   <Text style={styles.storyTitle}>{story.title}</Text>
                 </View>
@@ -234,7 +232,8 @@ export default function StoriesScreen() {
               )}
             </PressableSurface>
           </Animated.View>
-        ))}
+          );
+        })}
       </ScrollView>
     </View>
   );
@@ -252,14 +251,12 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 28,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   screenSubtitle: {
     fontFamily: "Cairo_400Regular",
     fontSize: 15,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 16,
   },
@@ -324,18 +321,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 0 },
   },
-  readBadge: {
-    position: "absolute" as const,
-    top: 8,
-    end: 8,
-    zIndex: 1,
-  },
-  envBadge: {
-    position: "absolute" as const,
-    top: 8,
-    start: 8,
-    zIndex: 1,
-  },
   storyHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -348,14 +333,13 @@ const styles = StyleSheet.create({
   },
   storyTitleRow: {
     flex: 1,
-    alignItems: "flex-end",
-    marginStart: 12,
+    alignItems: "flex-start",
+    marginEnd: 12,
   },
   storyTitle: {
     fontFamily: "Cairo_700Bold",
     fontSize: 16,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginTop: 6,
   },
@@ -398,7 +382,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 15,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 26,
     marginBottom: 14,
@@ -413,7 +396,7 @@ const styles = StyleSheet.create({
   takeawayHeader: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
     marginBottom: 6,
   },
@@ -426,7 +409,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 22,
   },

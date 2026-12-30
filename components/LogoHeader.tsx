@@ -10,8 +10,8 @@ export default function LogoHeader() {
   return (
     <Animated.View accessibilityRole="header" accessibilityLabel="سهيل" entering={FadeInDown.duration(400)} style={styles.container}>
       <View style={styles.row}>
-        <SehailName size={24} color={Colors.primary.green} />
         <SehailIcon size={44} />
+        <SehailName size={24} color={Colors.primary.green} />
       </View>
     </Animated.View>
   );
@@ -19,5 +19,5 @@ export default function LogoHeader() {
 
 const styles = StyleSheet.create({
   container: { marginBottom: 16 },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 12 },
+  row: { flexDirection: "row", alignItems: "center", gap: 12 },
 });

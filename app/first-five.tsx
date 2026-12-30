@@ -96,8 +96,8 @@ export default function FirstFiveScreen() {
                   setSelectedEntry(null);
                 }}
               >
-                <Text style={styles.backText}>رجوع</Text>
                 <Ionicons name="arrow-forward" size={16} color={Colors.primary.green} />
+                <Text style={styles.backText}>رجوع</Text>
               </PressableSurface>
             </Animated.View>
 
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   backButton: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
     marginBottom: 16,
     paddingVertical: 4,
@@ -334,7 +334,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.text.secondary,
     flex: 1,
-    textAlign: "right",
     writingDirection: "rtl" as const,
     lineHeight: 22,
   },
@@ -366,7 +365,7 @@ const styles = StyleSheet.create({
   noteContainer: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
     marginTop: 28,
     paddingHorizontal: 8,
@@ -375,7 +374,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl" as const,
   },
 });

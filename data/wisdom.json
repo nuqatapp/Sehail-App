@@ -2,7 +2,7 @@
   "categories": {
     "prepGear": {
       "id": "prepGear",
-      "title": "إحتياجات الرحلة",
+      "title": "احتياجات الرحلة",
       "subtitle": "قوائم التجهيز",
       "icon": "briefcase-outline",
       "tripTypes": [

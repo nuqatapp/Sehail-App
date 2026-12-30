@@ -1,6 +1,6 @@
 # Sehail floor plan
 
-Last updated 27 December 2026, branch `sehail-rethink-2026-12-27`. Check this before changing anything.
+Last updated 30 December 2026, branch `sehail-rethink-2026-12-27`. Check this before changing anything.
 
 ## Screens
 
@@ -15,7 +15,7 @@ flowchart TD
   H --> R[رحلتك NEW: photos for a trip] --> SP[One animal or plant NEW]
   R --> CR[Photo credits NEW]
   H --> F[أول ٥ دقائق]
-  H --> P[إحتياجات الرحلة]
+  H --> P[احتياجات الرحلة]
   H --> G[معلومات تهمك] --> GD[Item details]
   H --> Q[تعرّف بسرعة] --> GD
   H --> C[البوصلة]
@@ -39,7 +39,7 @@ flowchart TD
 | One animal or plant | `data/species.json`, tiny pictures in `assets/species/` | nothing |
 | Photo credits | `data/photo-credits.json` | nothing |
 | البوصلة | nothing | `sehail_saved_points` |
-| إحتياجات الرحلة | checklists | `sehail_checklist`, `sehail_trips_completed`, `sehail_completed_envs` |
+| احتياجات الرحلة | checklists | `sehail_checklist`, `sehail_trips_completed`, `sehail_completed_envs` |
 | فزعة, أول ٥ دقائق | numbers and steps | nothing |
 | Guide, stories, quick ID | guide and stories | `sehail_read_items`, `sehail_favorites` |
 | Quiz, badges | questions | `sehail_quiz_scores`, `sehail_badges` |
@@ -99,8 +99,15 @@ None in use. `supabase/migrations/001_initial_schema.sql` describes three planne
 `ads`, `content_versions`). The proposal of 27 December 2026 is to not build them yet, and to never
 build `users`, because Sehail needs no account.
 
+## The test link
+
+https://sehail-rethink.netlify.app is a separate Netlify project, `sehail-rethink`. It is not the older
+sehail.netlify.app. To update it: `npx expo export -p web --output-dir <folder>`, then
+`python3 scripts/web/pack.py <folder> <zip> <commit>`, then drop the zip on the project's Deploys page.
+
 ## Things that depend on each other
 
+- Every screen runs right to left. `lib/right-to-left.ts` says how to write rows, and a test checks the main rule.
 - Changing an item `id` in `wisdom.json` breaks saved favourites, read marks and checklists for people who already have the app.
 - `callNumbers` in `wisdom.json` and `lib/emergency-numbers.ts` must agree.
 - `town` in a city file must be spelled like the town in `data/saudi-places.json`, and `watchOut` uses item ids from `wisdom.json`. The tests check both.

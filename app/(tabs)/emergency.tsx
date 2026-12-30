@@ -161,14 +161,14 @@ export default function EmergencyScreen() {
         <Animated.View entering={FadeInDown.delay((animDelay += 80)).duration(500)}>
           <View style={styles.templateCard}>
             <View style={styles.templateHeader}>
-              <PressableSurface onPress={copyTemplate} accessibilityRole="button" accessibilityLabel={copied ? "تم نسخ رسالة الطوارئ" : "انسخ رسالة الطوارئ"} hitSlop={10} baseStyle={styles.copyButton}>
-                <Ionicons name={copied ? "checkmark-circle" : "copy-outline"} size={20} color={copied ? Colors.status.success : Colors.primary.green} />
-                <Text style={[styles.copyText, copied && { color: Colors.status.success }]}>{copied ? "تم النسخ" : "انسخ"}</Text>
-              </PressableSurface>
               <View style={styles.templateTitleRow}>
                 <Ionicons name="document-text-outline" size={18} color={Colors.primary.green} />
                 <Text style={styles.templateTitle}>{emergency.messageTemplate.title}</Text>
               </View>
+              <PressableSurface onPress={copyTemplate} accessibilityRole="button" accessibilityLabel={copied ? "تم نسخ رسالة الطوارئ" : "انسخ رسالة الطوارئ"} hitSlop={10} baseStyle={styles.copyButton}>
+                <Ionicons name={copied ? "checkmark-circle" : "copy-outline"} size={20} color={copied ? Colors.status.success : Colors.primary.green} />
+                <Text style={[styles.copyText, copied && { color: Colors.status.success }]}>{copied ? "تم النسخ" : "انسخ"}</Text>
+              </PressableSurface>
             </View>
             <Text style={styles.templateSubtitle}>{emergency.messageTemplate.subtitle}</Text>
             <View style={styles.templateBody}>
@@ -186,11 +186,11 @@ export default function EmergencyScreen() {
             accessibilityState={{ expanded: expandedSection === "locationGuide" }}
           >
             <View style={styles.expandableHeader}>
-              <Ionicons name={expandedSection === "locationGuide" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
               <View style={styles.expandableTitleRow}>
                 <Ionicons name="navigate-outline" size={18} color={Colors.primary.green} />
                 <Text style={styles.expandableTitle}>{emergency.locationGuide.title}</Text>
               </View>
+              <Ionicons name={expandedSection === "locationGuide" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
             </View>
             <Text style={styles.expandableSubtitle}>{emergency.locationGuide.subtitle}</Text>
 
@@ -220,11 +220,11 @@ export default function EmergencyScreen() {
             accessibilityState={{ expanded: expandedSection === "reporting" }}
           >
             <View style={styles.expandableHeader}>
-              <Ionicons name={expandedSection === "reporting" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
               <View style={styles.expandableTitleRow}>
                 <Ionicons name="megaphone-outline" size={18} color={Colors.primary.green} />
                 <Text style={styles.expandableTitle}>{emergency.reportingGuide.title}</Text>
               </View>
+              <Ionicons name={expandedSection === "reporting" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
             </View>
             <Text style={styles.expandableSubtitle}>{emergency.reportingGuide.subtitle}</Text>
 
@@ -254,11 +254,11 @@ export default function EmergencyScreen() {
             accessibilityState={{ expanded: expandedSection === "battery" }}
           >
             <View style={styles.expandableHeader}>
-              <Ionicons name={expandedSection === "battery" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
               <View style={styles.expandableTitleRow}>
                 <Ionicons name="battery-half-outline" size={18} color={Colors.primary.green} />
                 <Text style={styles.expandableTitle}>{emergency.batteryManagement.title}</Text>
               </View>
+              <Ionicons name={expandedSection === "battery" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
             </View>
             <Text style={styles.expandableSubtitle}>{emergency.batteryManagement.subtitle}</Text>
 
@@ -279,12 +279,12 @@ export default function EmergencyScreen() {
             accessibilityState={{ expanded: expandedSection === "seaEmergency" }}
           >
             <View style={styles.expandableHeader}>
-              <Ionicons name={expandedSection === "seaEmergency" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
               <View style={styles.expandableTitleRow}>
                 <Ionicons name="water-outline" size={16} color={Colors.text.tertiary} />
                 <Ionicons name="boat-outline" size={18} color={Colors.primary.green} />
                 <Text style={styles.expandableTitle}>{emergency.seaEmergency.title}</Text>
               </View>
+              <Ionicons name={expandedSection === "seaEmergency" ? "chevron-up" : "chevron-down"} size={18} color={Colors.text.tertiary} />
             </View>
             <Text style={styles.expandableSubtitle}>{emergency.seaEmergency.subtitle}</Text>
 
@@ -334,14 +334,12 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 28,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   screenSubtitle: {
     fontFamily: "Cairo_400Regular",
     fontSize: 15,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 12,
   },
@@ -349,7 +347,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 20,
     marginBottom: 20,
@@ -368,21 +365,19 @@ const styles = StyleSheet.create({
   },
   contactInfo: {
     flex: 1,
-    alignItems: "flex-end",
-    marginStart: 16,
+    alignItems: "flex-start",
+    marginEnd: 16,
   },
   contactName: {
     fontFamily: "Cairo_700Bold",
     fontSize: 16,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   contactDesc: {
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginTop: 2,
   },
@@ -407,7 +402,7 @@ const styles = StyleSheet.create({
     padding: 18,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 14,
     marginTop: 10,
     marginBottom: 16,
@@ -415,20 +410,18 @@ const styles = StyleSheet.create({
   },
   shareLocationTextContainer: {
     flex: 1,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
   shareLocationTitle: {
     fontFamily: "Cairo_700Bold",
     fontSize: 17,
     color: "#FFFFFF",
-    textAlign: "right",
     writingDirection: "rtl",
   },
   shareLocationDesc: {
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: "rgba(255, 255, 255, 0.8)",
-    textAlign: "right",
     writingDirection: "rtl",
     marginTop: 2,
   },
@@ -460,7 +453,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 12,
   },
@@ -489,7 +481,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 24,
   },
@@ -524,7 +515,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginTop: 4,
   },
@@ -544,7 +534,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 6,
   },
@@ -552,14 +541,13 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 22,
   },
   reportItem: {
     flexDirection: "row",
     alignItems: "flex-start",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 10,
     marginBottom: 10,
   },
@@ -579,7 +567,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 22,
@@ -588,7 +575,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 24,
   },
@@ -599,7 +585,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     flexDirection: "row",
     alignItems: "flex-start",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 8,
     borderWidth: 1,
     borderColor: "rgba(0, 108, 53, 0.1)",
@@ -608,7 +594,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 22,
@@ -620,7 +605,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flexDirection: "row",
     alignItems: "flex-start",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 8,
     borderWidth: 1,
     borderColor: "rgba(243, 156, 18, 0.12)",
@@ -629,7 +614,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 22,
@@ -638,14 +622,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 8,
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     paddingVertical: 12,
   },
   disclaimerBoxText: {
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 20,

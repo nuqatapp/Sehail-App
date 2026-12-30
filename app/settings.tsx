@@ -64,6 +64,11 @@ export default function SettingsScreen() {
         <View style={styles.sectionContainer}>
           <Text style={styles.sectionLabel}>التنبيهات</Text>
           <View style={styles.settingRow}>
+            <Ionicons name="cloudy-outline" size={22} color={Colors.primary.green} />
+            <View style={styles.settingTextContainer}>
+              <Text style={styles.settingTitle}>تنبيهات الطقس</Text>
+              <Text style={styles.settingDesc}>عرض تنبيهات النباهة في الرئيسية</Text>
+            </View>
             <Switch
               value={weatherAlerts}
               accessibilityLabel="تنبيهات الطقس"
@@ -75,14 +80,14 @@ export default function SettingsScreen() {
               trackColor={{ false: "#DDD", true: Colors.primary.green }}
               thumbColor="#fff"
             />
-            <View style={styles.settingTextContainer}>
-              <Text style={styles.settingTitle}>تنبيهات الطقس</Text>
-              <Text style={styles.settingDesc}>عرض تنبيهات النباهة في الرئيسية</Text>
-            </View>
-            <Ionicons name="cloudy-outline" size={22} color={Colors.primary.green} />
           </View>
 
           <View style={styles.settingRow}>
+            <Ionicons name="sparkles-outline" size={22} color={Colors.primary.gold} />
+            <View style={styles.settingTextContainer}>
+              <Text style={styles.settingTitle}>نصيحة اليوم</Text>
+              <Text style={styles.settingDesc}>عرض نصيحة سهيل اليومية</Text>
+            </View>
             <Switch
               value={dailyTips}
               accessibilityLabel="نصيحة اليوم"
@@ -94,11 +99,6 @@ export default function SettingsScreen() {
               trackColor={{ false: "#DDD", true: Colors.primary.green }}
               thumbColor="#fff"
             />
-            <View style={styles.settingTextContainer}>
-              <Text style={styles.settingTitle}>نصيحة اليوم</Text>
-              <Text style={styles.settingDesc}>عرض نصيحة سهيل اليومية</Text>
-            </View>
-            <Ionicons name="sparkles-outline" size={22} color={Colors.primary.gold} />
           </View>
         </View>
 
@@ -163,7 +163,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_700Bold",
     fontSize: 15,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 12,
   },
@@ -181,7 +180,7 @@ const styles = StyleSheet.create({
   },
   settingTextContainer: {
     flex: 1,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
     marginHorizontal: 12,
   },
   settingTitle: {
@@ -206,7 +205,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 24,
   },
@@ -221,14 +219,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     color: "#2B5D8A",
-    textAlign: "right",
     writingDirection: "rtl",
   },
   aboutNote: {
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 20,
   },

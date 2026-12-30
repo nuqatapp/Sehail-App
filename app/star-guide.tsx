@@ -127,10 +127,14 @@ export default function StarGuideScreen() {
               entering={FadeInDown.delay(100 + index * 100).duration(500)}
             >
               <View style={styles.starCard}>
-                {envIcon && (
-                  <View style={styles.envBadge}><Ionicons name={envIcon as any} size={14} color={Colors.text.tertiary} /></View>
-                )}
                 <View style={styles.starHeader}>
+                  <View style={styles.starNameContainer}>
+                    <Text style={styles.starName}>{item.name}</Text>
+                    {"arabicName" in item && (
+                      <Text style={styles.starArabicName}>{(item as any).arabicName}</Text>
+                    )}
+                  </View>
+                  {envIcon && <Ionicons name={envIcon as any} size={14} color={Colors.text.tertiary} />}
                   <View style={styles.directionBadge}>
                     <Ionicons
                       name={getDirectionIcon(item.direction) as any}
@@ -138,12 +142,6 @@ export default function StarGuideScreen() {
                       color={Colors.primary.green}
                     />
                     <Text style={styles.directionText}>{item.direction}</Text>
-                  </View>
-                  <View style={styles.starNameContainer}>
-                    <Text style={styles.starName}>{item.name}</Text>
-                    {"arabicName" in item && (
-                      <Text style={styles.starArabicName}>{(item as any).arabicName}</Text>
-                    )}
                   </View>
                 </View>
 
@@ -189,7 +187,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     flexDirection: "row",
     alignItems: "flex-start",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 12,
     borderWidth: 1,
     borderColor: Colors.card.border,
@@ -200,7 +198,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 22,
@@ -254,7 +251,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 12,
   },
@@ -265,7 +261,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     flexDirection: "row",
     alignItems: "flex-start",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 10,
     borderWidth: 1,
     borderColor: "rgba(243, 156, 18, 0.15)",
@@ -274,7 +270,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 20,
@@ -288,20 +283,15 @@ const styles = StyleSheet.create({
     borderColor: Colors.card.border,
     position: "relative" as const,
   },
-  envBadge: {
-    position: "absolute" as const,
-    top: 8,
-    start: 8,
-    zIndex: 1,
-  },
   starHeader: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    alignItems: "center",
+    gap: 8,
     marginBottom: 12,
   },
   starNameContainer: {
-    alignItems: "flex-end",
+    flex: 1,
+    alignItems: "flex-start",
   },
   starName: {
     fontFamily: "Cairo_700Bold",
@@ -332,7 +322,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     lineHeight: 24,
     marginBottom: 14,
@@ -343,7 +332,7 @@ const styles = StyleSheet.create({
   starInfoItem: {
     flexDirection: "row",
     alignItems: "flex-start",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 8,
     backgroundColor: "rgba(212, 175, 55, 0.06)",
     padding: 12,
@@ -355,7 +344,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
     flex: 1,
     lineHeight: 20,
@@ -363,14 +351,13 @@ const styles = StyleSheet.create({
   seasonContainer: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
   },
   seasonText: {
     fontFamily: "Cairo_400Regular",
     fontSize: 12,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
 });

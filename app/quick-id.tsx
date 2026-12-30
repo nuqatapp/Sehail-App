@@ -102,21 +102,19 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   header: {
-    alignItems: "flex-end",
+    alignItems: "flex-start",
     marginBottom: 24,
   },
   title: {
     fontFamily: "Cairo_700Bold",
     fontSize: 28,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl" as const,
   },
   subtitle: {
     fontFamily: "Cairo_400Regular",
     fontSize: 16,
     color: Colors.text.secondary,
-    textAlign: "right",
     writingDirection: "rtl" as const,
     marginTop: 4,
   },
@@ -163,7 +161,7 @@ const styles = StyleSheet.create({
   noteContainer: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
     marginTop: 28,
     paddingHorizontal: 8,
@@ -172,7 +170,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_400Regular",
     fontSize: 13,
     color: Colors.text.tertiary,
-    textAlign: "right",
     writingDirection: "rtl" as const,
   },
 });

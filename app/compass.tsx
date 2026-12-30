@@ -118,6 +118,8 @@ const compassStyles = StyleSheet.create({
     elevation: 8,
   },
   compassInner: {
+    // East stays on the right: a compass is never mirrored.
+    direction: "ltr",
     width: 220,
     height: 220,
     borderRadius: 110,
@@ -493,7 +495,7 @@ const styles = StyleSheet.create({
   cardHeader: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 8,
     marginBottom: 16,
   },
@@ -575,13 +577,12 @@ const styles = StyleSheet.create({
   },
   pointInfo: {
     flex: 1,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
   pointName: {
     fontFamily: "Cairo_700Bold",
     fontSize: 15,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl" as const,
   },
   pointCoords: {

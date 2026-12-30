@@ -150,12 +150,12 @@ export default function PrepGearScreen() {
 
         <View style={styles.progressCard}>
           <View style={styles.progressHeader}>
-            <PressableSurface onPress={resetChecklist} accessibilityRole="button" accessibilityLabel="إعادة ضبط قائمة التجهيز" hitSlop={10} baseStyle={styles.resetButton} hoverStyle={styles.resetButtonHover} focusStyle={styles.resetButtonFocus} pressedStyle={{ opacity: 0.8 }}>
-              <Ionicons name="refresh-outline" size={18} color={Colors.text.tertiary} />
-            </PressableSurface>
             <Text style={styles.progressLabel}>
               {checkedCount} من {totalCount}
             </Text>
+            <PressableSurface onPress={resetChecklist} accessibilityRole="button" accessibilityLabel="إعادة ضبط قائمة التجهيز" hitSlop={10} baseStyle={styles.resetButton} hoverStyle={styles.resetButtonHover} focusStyle={styles.resetButtonFocus} pressedStyle={{ opacity: 0.8 }}>
+              <Ionicons name="refresh-outline" size={18} color={Colors.text.tertiary} />
+            </PressableSurface>
           </View>
           <View style={styles.progressBarBg}>
             <Animated.View
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
   tripCountRow: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     gap: 6,
     marginTop: 10,
   },
@@ -378,7 +378,6 @@ const styles = StyleSheet.create({
     fontFamily: "Cairo_600SemiBold",
     fontSize: 13,
     color: Colors.primary.gold,
-    textAlign: "right",
     writingDirection: "rtl" as const,
   },
   checkItem: {
@@ -409,14 +408,13 @@ const styles = StyleSheet.create({
   },
   checkItemContent: {
     flex: 1,
-    alignItems: "flex-end",
-    marginStart: 12,
+    alignItems: "flex-start",
+    marginEnd: 12,
   },
   checkItemText: {
     fontFamily: "Cairo_400Regular",
     fontSize: 14,
     color: Colors.text.primary,
-    textAlign: "right",
     writingDirection: "rtl",
   },
   checkItemTextChecked: {
