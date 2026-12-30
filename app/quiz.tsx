@@ -49,6 +49,9 @@ function toArabicNum(n: number): string {
   return String(n).replace(/\d/g, (d) => arabicDigits[parseInt(d)]);
 }
 
+/** Arabic counts change the word: ٦ أسئلة, but ١٢ سؤال. */
+const questionsText = (n: number) => `${toArabicNum(n)} ${n >= 3 && n <= 10 ? "أسئلة" : "سؤال"}`;
+
 export default function QuizScreen() {
   const insets = useSafeAreaInsets();
   const webBottomInset = Platform.OS === "web" ? 34 : 0;
@@ -369,7 +372,7 @@ export default function QuizScreen() {
                   <View style={styles.quizTextContainer}>
                     <Text style={styles.quizTitle}>{section.title}</Text>
                     <Text style={styles.quizSubtitle}>
-                      {toArabicNum(section.questions.length)} سؤال
+                      {questionsText(section.questions.length)}
                     </Text>
                   </View>
                   {bestScore && (

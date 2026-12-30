@@ -105,6 +105,6 @@ const styles = StyleSheet.create({
   callText: { fontFamily: "Cairo_700Bold", fontSize: 16, lineHeight: 28, color: "#A5281B" },
   sources: { gap: 2, paddingHorizontal: 4 },
   sourceTitle: { fontFamily: "Cairo_700Bold", fontSize: 13, lineHeight: 22, color: "#555555" },
-  source: { paddingVertical: 4, fontFamily: "Cairo_400Regular", fontSize: 13, lineHeight: 22, color: "#2B5D8A" },
-  scientific: { marginTop: 6, fontFamily: "Cairo_400Regular", fontSize: 12, lineHeight: 20, color: "#666666" },
+  source: { writingDirection: "rtl", paddingVertical: 4, fontFamily: "Cairo_400Regular", fontSize: 13, lineHeight: 22, color: "#2B5D8A" },
+  scientific: { writingDirection: "rtl", marginTop: 6, fontFamily: "Cairo_400Regular", fontSize: 12, lineHeight: 20, color: "#666666" },
 });

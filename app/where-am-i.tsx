@@ -289,5 +289,5 @@ const styles = StyleSheet.create({
   prepareText: { fontFamily: "Cairo_700Bold", fontSize: 16, lineHeight: 28, color: "#FFFFFF" },
   sources: { gap: 2, paddingHorizontal: 4 },
   sourceTitle: { fontFamily: "Cairo_700Bold", fontSize: 12, lineHeight: 20, color: "#666666" },
-  source: { fontFamily: "Cairo_400Regular", fontSize: 12, lineHeight: 20, color: "#666666" },
+  source: { writingDirection: "rtl", fontFamily: "Cairo_400Regular", fontSize: 12, lineHeight: 20, color: "#666666" },
 });

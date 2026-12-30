@@ -18,7 +18,6 @@ import SehailName from "@/components/brand/SehailName";
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
-  const [weatherAlerts, setWeatherAlerts] = useState(true);
   const [dailyTips, setDailyTips] = useState(true);
 
   useEffect(() => {
@@ -30,7 +29,6 @@ export default function SettingsScreen() {
       const stored = await AsyncStorage.getItem("sehail_settings");
       if (stored) {
         const settings = JSON.parse(stored);
-        setWeatherAlerts(settings.weatherAlerts ?? true);
         setDailyTips(settings.dailyTips ?? true);
       }
     } catch {}
@@ -62,26 +60,7 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.sectionContainer}>
-          <Text style={styles.sectionLabel}>التنبيهات</Text>
-          <View style={styles.settingRow}>
-            <Ionicons name="cloudy-outline" size={22} color={Colors.primary.green} />
-            <View style={styles.settingTextContainer}>
-              <Text style={styles.settingTitle}>تنبيهات الطقس</Text>
-              <Text style={styles.settingDesc}>عرض تنبيهات النباهة في الرئيسية</Text>
-            </View>
-            <Switch
-              value={weatherAlerts}
-              accessibilityLabel="تنبيهات الطقس"
-              accessibilityRole="switch"
-              onValueChange={(val) => {
-                setWeatherAlerts(val);
-                saveSettings("weatherAlerts", val);
-              }}
-              trackColor={{ false: "#DDD", true: Colors.primary.green }}
-              thumbColor="#fff"
-            />
-          </View>
-
+          <Text style={styles.sectionLabel}>الشاشة الرئيسية</Text>
           <View style={styles.settingRow}>
             <Ionicons name="sparkles-outline" size={22} color={Colors.primary.gold} />
             <View style={styles.settingTextContainer}>
@@ -98,6 +77,7 @@ export default function SettingsScreen() {
               }}
               trackColor={{ false: "#DDD", true: Colors.primary.green }}
               thumbColor="#fff"
+              {...(Platform.OS === "web" ? { activeThumbColor: "#fff" } : {})}
             />
           </View>
         </View>

@@ -271,7 +271,6 @@ const styles = StyleSheet.create({
     minHeight: 44,
   },
   backText: {
-    minHeight: 44,
     fontFamily: "Cairo_600SemiBold",
     fontSize: 14,
     color: Colors.primary.green,
